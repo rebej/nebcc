@@ -1,0 +1,15 @@
+# Connecticut amendments to the 2021 IRC: the 2022 Connecticut State Building Code
+# (which already includes Errata #1), then Errata #2 (sources/documents/ct.toml:
+# CT-CSBC-2022; corpus/amend/readers/ct_sbc.py).
+# Built locally from your downloaded copies and never committed (docs/licensing.md).
+
+[set]
+adoption  = "CT-SBC2022-IRC"
+generator = "ct-sbc"
+source    = "CT-CSBC-2022"
+file      = ["code.pdf", "errata-2.pdf"]
+code      = "IRC"
+label     = "CSBC 2022"
+caveats = [
+  "Errata #2 (dated 2026-11-06) is applied as part of the code, so dates before it also show the corrected text.",
+]

@@ -1,0 +1,11 @@
+# Rhode Island amendments to the 2021 IRC: 510-RICR-00-00-2, Rhode Island One and Two Family Dwelling Code (SBC-2),
+# effective 2025-12-01 (sources/documents/ri.toml: RI-SBC-2021; corpus/amend/readers/ri_sbc.py).
+# Built locally from your downloaded copy and never committed (docs/licensing.md).
+
+[set]
+adoption  = "RI-SBC2-2021"
+generator = "ri-sbc"
+source    = "RI-SBC-2021"
+file      = "sbc-2.pdf"
+code      = "IRC"
+label     = "SBC-2"

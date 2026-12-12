@@ -1,0 +1,758 @@
+# Curated registry records: state precedence models, code documents,
+# adoptions and town notes. Every record cites a source and says how it was
+# checked (the verification_level domain in database/migrations/0001_schema.sql):
+#   primary          the primary source page was read
+#   primary-snippet  only a search excerpt of the primary page was seen (site blocked automated reads)
+#   secondary        only a secondary source was found
+#   unverified       not confirmed; do not rely on it
+#
+# State params: population_threshold (threshold model); local_amendments; no_state_code lists code
+# types the state has no code for by statute, so a missing adoption means "no code applies" rather
+# than a gap in these records.
+#
+# Researched 2026-12-10. Load with `just registry-load`. Removing an adoption
+# from this file expires it in the database; nothing is deleted.
+
+# ---------------------------------------------------------------- states
+
+[[state]]
+id = "CT"
+precedence_model = "uniform"
+citation = "C.G.S. § 29-253 (\"Code applicable to all municipalities\"); § 29-254"
+source_url = "https://www.cga.ct.gov/current/pub/chap_541.htm"
+verification = "primary-snippet"
+notes = "Section title seen only in search results; statute text not read (site TLS error). § 29-254 lets the State Building Inspector grant variations and exemptions. No statutory bar on local technical amendments was confirmed."
+
+[[state]]
+id = "MA"
+precedence_model = "uniform"
+citation = "M.G.L. c. 143 §§ 93, 94(d), 98"
+source_url = "https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXX/Chapter143/Section98"
+quote = "binding on all cities and towns"
+verification = "primary"
+notes = "One state code, 780 CMR. Exceptions: under § 98 a city or town may propose stricter local rules, but only the state board can adopt them after a hearing; and towns may opt in to the Stretch or Specialized energy codes by local vote."
+
+[[state]]
+id = "ME"
+precedence_model = "threshold"
+citation = "10 M.R.S. § 9724(1), (1-A)"
+source_url = "https://legislature.maine.gov/statutes/10/title10sec9724.html"
+quote = "The Maine Uniform Building and Energy Code must be enforced in a municipality that has more than 4,000 residents."
+verification = "primary"
+params = { population_threshold = 4000 }
+notes = "Municipalities of 4,000 or fewer residents need not enforce MUBEC; they may adopt it by reference but may not adopt or enforce any other building code. MUBEC exempts log homes, manufactured housing, post-and-beam construction and crop warehouses or silos. 10 M.R.S. §§ 9721-9725 (read 2026-12-10) do not mention unorganized territory or plantations; the enforcement duty falls on 'a municipality' of more than 4,000 residents. The Land Use Planning Commission says it does not administer MUBEC in the unorganized territory. This registry treats unorganized territory and plantations like towns under the threshold (no required enforcement); for plantations that depends on whether 'municipality' covers them, which was not settled."
+
+[[state]]
+id = "NH"
+precedence_model = "floor"
+citation = "RSA 155-A:2; RSA 155-A:3"
+source_url = "https://gc.nh.gov/rsa/html/XII/155-A/155-A-3.htm"
+verification = "primary"
+params = { local_amendments = "administrative-only" }
+notes = "State code is mandatory statewide. Local amendments are limited to administrative matters (permits, fees), may not be less stringent, and must be confirmed by the Building Code Review Board; technical amendments are not permitted. A town may also adopt a nationally recognized code not in the state code. Wording paraphrased from the statute pages, not quoted. RSA 155-A:1 IV also names the 2018 IECC (start date not found, so not recorded as an adoption)."
+
+[[state]]
+id = "RI"
+precedence_model = "uniform"
+citation = "R.I. Gen. Laws § 23-27.3-100.1.7"
+source_url = "https://webserver.rilegislature.gov/Statutes/TITLE23/23-27.3/23-1/23-27.3-100.1.7.htm"
+verification = "primary"
+notes = "Local codes stayed in force only until the state code was adopted (1977); cities and towns may not enact new local building codes. Paraphrased, not quoted."
+
+[[state]]
+id = "VT"
+precedence_model = "partial"
+citation = "20 V.S.A. § 2731; Rule 25P022 (Fire & Building Safety Code); 30 V.S.A. § 51 (RBES)"
+source_url = "https://secure.vermont.gov/SOS/rules/display.php?r=1014"
+quote = "apply to 'public buildings' as defined by 20 V.S.A Chapter 173"
+verification = "primary"
+params = { no_state_code = ["residential"] }
+notes = "The state Fire & Building Safety Code covers public buildings only; owner-occupied single-family homes, small working farms, registered day cares and some home businesses are exempt. One- and two-family and low-rise multifamily dwellings are subject only to the Residential Building Energy Standards (RBES), mostly self-certified. The quote is from the 2015 rule text."
+
+# ---------------------------------------------------------------- documents
+
+[[document]]
+id = "IBC-2021"
+publisher = "International Code Council"
+title = "International Building Code"
+edition = "2021"
+code_type = "building"
+
+[[document]]
+id = "IRC-2021"
+publisher = "International Code Council"
+title = "International Residential Code"
+edition = "2021"
+code_type = "residential"
+
+[[document]]
+id = "IBC-2024"
+publisher = "International Code Council"
+title = "International Building Code"
+edition = "2024"
+code_type = "building"
+
+[[document]]
+id = "IRC-2024"
+publisher = "International Code Council"
+title = "International Residential Code"
+edition = "2024"
+code_type = "residential"
+
+[[document]]
+id = "IECC-2021"
+publisher = "International Code Council"
+title = "International Energy Conservation Code"
+edition = "2021"
+code_type = "energy"
+
+[[document]]
+id = "VT-RBES-2024"
+publisher = "Vermont Department of Public Service"
+title = "Vermont Residential Building Energy Standards"
+edition = "2024"
+code_type = "energy"
+
+[[document]]
+id = "MA-STRETCH-ENERGY"
+publisher = "Massachusetts Department of Energy Resources"
+title = "Massachusetts Stretch Energy Code"
+edition = "current"
+code_type = "energy"
+
+[[document]]
+id = "MA-SPECIALIZED-ENERGY"
+publisher = "Massachusetts Department of Energy Resources"
+title = "Massachusetts Municipal Opt-in Specialized Code"
+edition = "current"
+code_type = "energy"
+
+[[document]]
+id = "VT-RBES-2020"
+publisher = "Vermont Department of Public Service"
+title = "Vermont Residential Building Energy Standards"
+edition = "2020"
+code_type = "energy"
+
+[[document]]
+id = "VT-CBES-2020"
+publisher = "Vermont Department of Public Service"
+title = "Vermont Commercial Building Energy Standards"
+edition = "2020"
+code_type = "energy"
+
+[[document]]
+id = "VT-CBES-2024"
+publisher = "Vermont Department of Public Service"
+title = "Vermont Commercial Building Energy Standards"
+edition = "2024"
+code_type = "energy"
+
+[[document]]
+id = "IBC-2015"
+publisher = "International Code Council"
+title = "International Building Code"
+edition = "2015"
+code_type = "building"
+
+[[document]]
+id = "IRC-2015"
+publisher = "International Code Council"
+title = "International Residential Code"
+edition = "2015"
+code_type = "residential"
+
+[[document]]
+id = "IECC-2015"
+publisher = "International Code Council"
+title = "International Energy Conservation Code"
+edition = "2015"
+code_type = "energy"
+
+[[document]]
+id = "IBC-2018"
+publisher = "International Code Council"
+title = "International Building Code"
+edition = "2018"
+code_type = "building"
+
+[[document]]
+id = "IRC-2018"
+publisher = "International Code Council"
+title = "International Residential Code"
+edition = "2018"
+code_type = "residential"
+
+[[document]]
+id = "IECC-2018"
+publisher = "International Code Council"
+title = "International Energy Conservation Code"
+edition = "2018"
+code_type = "energy"
+
+[[document]]
+id = "IECC-2024"
+publisher = "International Code Council"
+title = "International Energy Conservation Code"
+edition = "2024"
+code_type = "energy"
+
+# Town zoning ordinances (code type "zoning": town-only, no state layer).
+[[document]]
+id = "NH-BEDFORD-ZONING"
+publisher = "Town of Bedford, NH"
+title = "Zoning Ordinance of the Town of Bedford, New Hampshire (Town Code ch. 275)"
+edition = "2026-03-10"
+code_type = "zoning"
+
+[[document]]
+id = "VT-MONTPELIER-ZONING"
+publisher = "City of Montpelier, VT"
+title = "Montpelier Unified Development Regulations"
+edition = "2025-07-09"
+code_type = "zoning"
+
+[[document]]
+id = "MA-BOSTON-ZONING"
+publisher = "City of Boston, MA"
+title = "Boston Zoning Code (citywide Articles 1-3, 8, 13-24, 25A, 32)"
+edition = "Update 47 (2026-10-08)"
+code_type = "zoning"
+
+# ---------------------------------------------------------------- adoptions
+
+# Coverage window: every statewide adoption in force at any time from 2024-01-01 on, so any permit
+# date from then resolves. Researched 2026-12-10. in_force_end is the first day an edition may no
+# longer be used. Where the law lets applicants choose the previous edition for a while after a new
+# one starts (a concurrency period), in_force_end is the end of that period, and the snapshot builder
+# uses the newer edition with a caveat naming the older one.
+
+# Connecticut
+[[adoption]]
+key = "CT-SBC2022-IBC"
+jurisdiction = "CT"
+document = "IBC-2021"
+state_code_name = "2022 Connecticut State Building Code"
+in_force_start = 2022-10-01
+citation = "C.G.S. § 29-252 (adoption of model codes); §§ 29-252a, 29-253"
+source_url = "https://portal.ct.gov/das/office-of-state-building-inspector/history-of-the-connecticut-state-building-code"
+verification = "primary"
+notes = "Replaced the 2018 code (2015 I-codes), in force 2018-10-01 to 2022-09-30. The DAS history page (read 2026-12-10) lists the 2022 code as currently in effect. A 2026 code on the 2024 I-codes is proposed (DAS: 'anticipated to be adopted', about three months' grace after its effective date), but no date is set, so it is not recorded. Ask das.codesstandards@ct.gov."
+
+[[adoption]]
+key = "CT-SBC2022-IRC"
+jurisdiction = "CT"
+document = "IRC-2021"
+state_code_name = "2022 Connecticut State Building Code"
+in_force_start = 2022-10-01
+citation = "C.G.S. § 29-252; §§ 29-252a, 29-253"
+source_url = "https://portal.ct.gov/das/office-of-state-building-inspector/history-of-the-connecticut-state-building-code"
+verification = "primary"
+notes = "As for the IBC record."
+
+[[adoption]]
+key = "CT-SBC2022-IECC"
+jurisdiction = "CT"
+document = "IECC-2021"
+state_code_name = "2022 Connecticut State Building Code"
+in_force_start = 2022-10-01
+citation = "C.G.S. § 29-252; §§ 29-252a, 29-253"
+source_url = "https://portal.ct.gov/das/office-of-state-building-inspector/history-of-the-connecticut-state-building-code"
+verification = "primary"
+notes = "As for the IBC record. One record covers residential and commercial energy."
+
+# Massachusetts. Concurrency: 780 CMR 1.00 and 51.00 (10th edition, read) let applications filed
+# through 2025-06-30 use the 9th or the 10th edition, not a mix.
+[[adoption]]
+key = "MA-780CMR9-IBC"
+jurisdiction = "MA"
+document = "IBC-2015"
+state_code_name = "780 CMR, 9th edition"
+in_force_start = 2017-10-20
+in_force_end = 2025-07-01
+citation = "780 CMR, 9th edition (base volume); M.G.L. c. 143 § 93"
+source_url = "https://www.mass.gov/handbook/ninth-edition-of-the-ma-state-building-code-780"
+verification = "primary-snippet"
+notes = "Start 2017-10-20 and the 2015 IBC base from search excerpts of the mass.gov handbook (blocked, 403) and the State Bookstore page. Usable alongside the 10th edition for applications filed through 2025-06-30 (10th edition concurrency text, primary)."
+
+[[adoption]]
+key = "MA-780CMR9-IRC"
+jurisdiction = "MA"
+document = "IRC-2015"
+state_code_name = "780 CMR, 9th edition (residential volume, 780 CMR 51.00)"
+in_force_start = 2017-10-20
+in_force_end = 2025-07-01
+citation = "780 CMR 51.00 (9th edition); M.G.L. c. 143 § 93"
+source_url = "https://www.mass.gov/handbook/ninth-edition-of-the-ma-state-building-code-780"
+verification = "primary-snippet"
+notes = "As for the 9th edition IBC record (2015 IRC with MA amendments). Concurrency to 2025-06-30."
+
+[[adoption]]
+key = "MA-780CMR10-IBC"
+jurisdiction = "MA"
+document = "IBC-2021"
+state_code_name = "780 CMR, 10th edition"
+in_force_start = 2024-10-11
+citation = "780 CMR 1.00 (Massachusetts Amendments to the International Building Code 2021); M.G.L. c. 143 § 93"
+source_url = "https://www.sec.state.ma.us/reg_pub/pdf/700/780001.pdf"
+verification = "primary"
+notes = "IBC-2021 base and the 2024-10-11 start read in the regulation PDF. Applications filed through 2025-06-30 could use the 9th edition instead (not a mix). The mass.gov handbook (https://www.mass.gov/handbook/tenth-edition-of-the-ma-state-building-code-780) was blocked (403)."
+
+[[adoption]]
+key = "MA-780CMR10-IRC"
+jurisdiction = "MA"
+document = "IRC-2021"
+state_code_name = "780 CMR, 10th edition (residential volume, 780 CMR 51.00)"
+in_force_start = 2024-10-11
+citation = "780 CMR 51.00 § R101.1, R102"
+source_url = "https://www.sec.state.ma.us/reg_pub/pdf/700/780051.pdf"
+verification = "primary"
+notes = "R101.1 adopts the International Residential Code, 2021 (the text mislabels it 'IBC'). R102: applications filed through 2025-06-30 may use the 10th or the 9th edition, not a mix."
+
+[[adoption]]
+key = "MA-BASEENERGY2018"
+jurisdiction = "MA"
+document = "IECC-2018"
+state_code_name = "Massachusetts base energy code (780 CMR 13.00 and ch. R11), IECC 2018 with MA amendments"
+in_force_start = 2020-02-07
+in_force_end = 2025-07-01
+citation = "780 CMR 13.00 (commercial); 780 CMR 51.00 ch. R11 (residential)"
+source_url = "https://www.icc-nta.org/code-update/massachusetts-ninth-edition-code-amendments-to-the-energy-portions/"
+verification = "secondary"
+notes = "ICC-NTA notice (2020-02-18): effective 2020-02-07, the 2015 IECC allowed until 2020-08-07. A 2022 DOER summary also gives IECC 2018 with MA amendments as the base. Usable through 2025-06-30 under the 10th edition concurrency."
+
+[[adoption]]
+key = "MA-BASEENERGY2021"
+jurisdiction = "MA"
+document = "IECC-2021"
+state_code_name = "Massachusetts base energy code (780 CMR 13.00 and ch. R11), IECC 2021 with MA amendments"
+in_force_start = 2024-10-11
+citation = "780 CMR 51.00 ch. R11 § 1101.1.1 (residential); 780 CMR 13.00 (commercial)"
+source_url = "https://www.sec.state.ma.us/reg_pub/pdf/700/780051.pdf"
+verification = "primary"
+notes = "Residential: ch. R11 adopts the 2021 IECC with Massachusetts amendments (read). Commercial: 780 CMR 13.00 on IECC 2021 and ASHRAE 90.1-2019 (energycodes.gov and a mass.gov excerpt; 13.00 not read). One record covers both. The opt-in Stretch and Specialized codes (DOER, 225 CMR 22.00 and 23.00) are stricter town options on top of this base."
+
+[[adoption]]
+key = "MA-BOSTON-STRETCH"
+jurisdiction = "MA-BOSTON"
+document = "MA-STRETCH-ENERGY"
+in_force_start = 2011-07-01
+source_url = "https://www.mass.gov/info-details/massachusetts-building-energy-code-adoption-by-municipality"
+verification = "primary-snippet"
+notes = "Local opt-in by municipal vote, on top of the statewide base energy code. The Stretch Code was in 780 CMR 115.AA until it moved to DOER regulations 225 CMR 22.00 and 23.00 (applications from 2023-07-01; amended 2025-02-14). The 2011-07-01 start was not re-checked; whether the Specialized code supersedes it in Boston was not checked."
+
+[[adoption]]
+key = "MA-BOSTON-SPECIALIZED"
+jurisdiction = "MA-BOSTON"
+document = "MA-SPECIALIZED-ENERGY"
+in_force_start = 2024-01-01
+source_url = "https://www.mass.gov/info-details/massachusetts-building-energy-code-adoption-by-municipality"
+verification = "primary-snippet"
+notes = "Local opt-in by municipal vote. Start date not re-checked."
+
+# Maine. maine.gov refused every automated read (403) on 2026-12-10, so state sources are search
+# excerpts. No transition period for the 2021 switch was found, and no move to the 2024 editions.
+[[adoption]]
+key = "ME-MUBEC2015-IBC"
+jurisdiction = "ME"
+document = "IBC-2015"
+state_code_name = "Maine Uniform Building and Energy Code (MUBEC)"
+in_force_start = 2018-01-23
+in_force_end = 2025-04-07
+citation = "10 M.R.S. § 9722; MUBEC rules, 16-642 C.M.R. chs. 1, 3"
+source_url = "https://bcapcodes.org/code-status/state/maine/"
+applies_to = "Enforced in municipalities with more than 4,000 residents"
+verification = "secondary"
+notes = "Start from BCAP: passed 2016, effective 2018-01-23; most municipalities were required to enforce from 2021, and the rules allow up to 90 days to begin, so a town's own start may be later. End from the state FAQ (excerpt) and Bangor's city page (read)."
+
+[[adoption]]
+key = "ME-MUBEC2015-IRC"
+jurisdiction = "ME"
+document = "IRC-2015"
+state_code_name = "Maine Uniform Building and Energy Code (MUBEC)"
+in_force_start = 2018-01-23
+in_force_end = 2025-04-07
+citation = "10 M.R.S. § 9722; MUBEC rules, 16-642 C.M.R. chs. 1, 5"
+source_url = "https://bcapcodes.org/code-status/state/maine/"
+applies_to = "Enforced in municipalities with more than 4,000 residents"
+verification = "secondary"
+notes = "As for the IBC record."
+
+[[adoption]]
+key = "ME-MUBEC2015-IECC"
+jurisdiction = "ME"
+document = "IECC-2015"
+state_code_name = "Maine Uniform Building and Energy Code (MUBEC)"
+in_force_start = 2021-07-01
+in_force_end = 2025-04-07
+citation = "16-642 C.M.R. ch. 6"
+source_url = "https://www.maine.gov/dps/fmo/sites/maine.gov.dps.fmo/files/inline-files/642c006%20IECC.docx"
+applies_to = "Enforced in municipalities with more than 4,000 residents"
+verification = "primary-snippet"
+notes = "Rule chapter 6 excerpt: the 2015 IECC with appendix RA effective 2021-07-01; projects approved earlier could use the 2009 IECC. BCAP instead gives 2018-01-23 for commercial; conflict not settled. The rule document was blocked (403)."
+
+[[adoption]]
+key = "ME-MUBEC2021-IBC"
+jurisdiction = "ME"
+document = "IBC-2021"
+state_code_name = "Maine Uniform Building and Energy Code (MUBEC)"
+in_force_start = 2025-04-07
+citation = "10 M.R.S. § 9722; MUBEC rules, 16-642 C.M.R. chs. 1, 3"
+source_url = "https://www.maine.gov/dps/fmo/building-codes"
+applies_to = "Enforced in municipalities with more than 4,000 residents"
+verification = "primary-snippet"
+notes = "Replaced the 2015 editions; Bangor's page (read) says enforcing municipalities enforce it from 2025-04-07. No transition period found. A newspaper said commercial moved to 'the 2019 version' (probably ASHRAE 90.1-2019); state sources say IBC 2021. Program moved to the Maine Office of Community Affairs on 2025-09-24."
+
+[[adoption]]
+key = "ME-MUBEC2021-IRC"
+jurisdiction = "ME"
+document = "IRC-2021"
+state_code_name = "Maine Uniform Building and Energy Code (MUBEC)"
+in_force_start = 2025-04-07
+citation = "10 M.R.S. § 9722; MUBEC rules, 16-642 C.M.R. chs. 1, 5"
+source_url = "https://www.maine.gov/dps/fmo/building-codes"
+applies_to = "Enforced in municipalities with more than 4,000 residents"
+verification = "primary-snippet"
+notes = "As for the IBC record."
+
+[[adoption]]
+key = "ME-MUBEC2021-IECC"
+jurisdiction = "ME"
+document = "IECC-2021"
+state_code_name = "Maine Uniform Building and Energy Code (MUBEC)"
+in_force_start = 2025-04-07
+citation = "10 M.R.S. § 9722; MUBEC rules, 16-642 C.M.R. ch. 6"
+source_url = "https://www.maine.gov/energy/initiatives/energy-efficiency/building-codes"
+applies_to = "Enforced in municipalities with more than 4,000 residents"
+verification = "primary-snippet"
+notes = "Chapter 6 also holds the MUBEC Stretch Code (Appendix NA), which some towns (Portland, South Portland, Freeport) adopted; not recorded. Bangor lists the 2021 IECC with ASHRAE 90.1-2019 from 2025-04-07."
+
+# New Hampshire. RSA 155-A:2 I (read 2026-12-10): for 6 months after a new code's effective date,
+# applicants may choose the previous code or the new one, not a combination.
+[[adoption]]
+key = "NH-SBC2018-IBC"
+jurisdiction = "NH"
+document = "IBC-2018"
+state_code_name = "New Hampshire State Building Code"
+in_force_start = 2022-07-01
+in_force_end = 2025-01-01
+citation = "RSA 155-A:1 IV (2022, 311:1-3, eff. July 1, 2022); RSA 155-A:2 I"
+source_url = "https://gc.nh.gov/rsa/html/XII/155-A/155-A-mrg.htm"
+verification = "primary-snippet"
+notes = "Start from the RSA 155-A:1 source note (read) and a search excerpt of the 2022 text naming the 2018 editions. The 2024 act (HB 1059, read) replaced them with 2021 from 2024-07-01; under the 6-month concurrency they stayed usable through 2024-12-31 (Portsmouth: full enforcement from 2025-01-01)."
+
+[[adoption]]
+key = "NH-SBC2018-IRC"
+jurisdiction = "NH"
+document = "IRC-2018"
+state_code_name = "New Hampshire State Building Code"
+in_force_start = 2022-07-01
+in_force_end = 2025-01-01
+citation = "RSA 155-A:1 IV (2022, 311:1-3, eff. July 1, 2022); RSA 155-A:2 I"
+source_url = "https://gc.nh.gov/rsa/html/XII/155-A/155-A-mrg.htm"
+verification = "primary-snippet"
+notes = "As for NH-SBC2018-IBC."
+
+[[adoption]]
+key = "NH-SBC2018-IECC"
+jurisdiction = "NH"
+document = "IECC-2018"
+state_code_name = "New Hampshire State Building Code"
+in_force_start = 2022-07-01
+citation = "RSA 155-A:1 IV"
+source_url = "https://gc.nh.gov/rsa/html/XII/155-A/155-A-1.htm"
+verification = "primary-snippet"
+notes = "The current statute (read) still names the 2018 IECC next to the 2024 IBC and IRC; the 2024 and 2026 acts left it at 2018, so no newer IECC is adopted or scheduled. Start 2022-07-01, when the 2022 act moved the definition to 2018 editions, is from a search excerpt; NAHB gives 2024-07-01 (probably the 2024 re-enactment). One record covers residential and commercial."
+
+[[adoption]]
+key = "NH-SBC2021-IBC"
+jurisdiction = "NH"
+document = "IBC-2021"
+state_code_name = "New Hampshire State Building Code"
+in_force_start = 2024-07-01
+in_force_end = 2027-01-01
+adopted_date = 2024-08-02
+citation = "HB 1059 (2024), Laws 2024 ch. 323; amendments approved by the board as of 2024-05-10; RSA 155-A:2 I"
+source_url = "https://gc.nh.gov/bill_status/legacy/bs2016/billText.aspx?sy=2024&id=23882024&txtFormat=html"
+verification = "primary"
+notes = "Start (2024-07-01) and approval (2024-08-02) read in the chaptered law. Replaced by the 2024 editions on 2026-07-01 (RSA 155-A:1 source note: 2026, 49:1, eff. July 1, 2026; read). Under the 6-month concurrency (RSA 155-A:2 I, read) applicants may still choose these 2021 codes through 2026-12-31; the code in effect when an application is received governs the work under that permit."
+
+[[adoption]]
+key = "NH-SBC2021-IRC"
+jurisdiction = "NH"
+document = "IRC-2021"
+state_code_name = "New Hampshire State Building Code"
+in_force_start = 2024-07-01
+in_force_end = 2027-01-01
+adopted_date = 2024-08-02
+citation = "HB 1059 (2024), Laws 2024 ch. 323; amendments approved by the board as of 2024-05-10; RSA 155-A:2 I"
+source_url = "https://gc.nh.gov/bill_status/legacy/bs2016/billText.aspx?sy=2024&id=23882024&txtFormat=html"
+verification = "primary"
+notes = "As for NH-SBC2021-IBC."
+
+[[adoption]]
+key = "NH-SBC2024-IBC"
+jurisdiction = "NH"
+document = "IBC-2024"
+state_code_name = "New Hampshire State Building Code"
+in_force_start = 2026-07-01
+citation = "RSA 155-A:1 IV (amendments as of 2025-10-10); HB 1159 (2026), Laws 2026 ch. 49, eff. July 1, 2026"
+source_url = "https://gc.nh.gov/rsa/html/XII/155-A/155-A-1.htm"
+verification = "primary"
+notes = "Edition and start read in the statute and its source note ('2026, 49:1, eff. July 1, 2026'). The 2021 codes may be chosen instead through 2026-12-31 (RSA 155-A:2 I). HB 1159's text was read only in a bill-tracker mirror; it gives approval 2026-05-08 (not recorded as adopted_date). The State Fire Marshal and Review Board pages were blocked (403)."
+
+[[adoption]]
+key = "NH-SBC2024-IRC"
+jurisdiction = "NH"
+document = "IRC-2024"
+state_code_name = "New Hampshire State Building Code"
+in_force_start = 2026-07-01
+citation = "RSA 155-A:1 IV (amendments as of 2025-10-10); HB 1159 (2026), Laws 2026 ch. 49, eff. July 1, 2026"
+source_url = "https://gc.nh.gov/rsa/html/XII/155-A/155-A-1.htm"
+verification = "primary"
+notes = "As for NH-SBC2024-IBC."
+
+# Bedford, NH: local amendments in Town Code ch. 92, § 92-9. The ordinance adopts
+# whatever edition RSA 155-A names (§ 92-9(C)), so one record per edition, in
+# force over the same window as the state's. Operations: corpus/data/amendments/.
+[[adoption]]
+key = "NH-BEDFORD-CH92-IRC2021"
+jurisdiction = "NH-BEDFORD"
+document = "IRC-2021"
+state_code_name = "Bedford Town Code ch. 92, § 92-9 (local amendments to the IRC)"
+in_force_start = 2024-07-01
+in_force_end = 2027-01-01
+citation = "Bedford Town Code § 92-9 A(4)(b)"
+source_url = "https://www.bedfordnh.gov/DocumentCenter/View/84/Building-Ordinance-PDF"
+verification = "primary"
+notes = "Amendment text read in the ordinance PDF (file dated 2013; later changes unknown). The window follows the state's 2021 edition, including the state concurrency to 2026-12-31 (RSA 155-A:2 I). § 92-9(D) applies an updated edition to applications from the day after the state's effective date; whether that limits the applicant's state-law choice in the concurrency period was not checked. The ordinance's own adoption date is unknown."
+
+[[adoption]]
+key = "NH-BEDFORD-CH92-IBC2021"
+jurisdiction = "NH-BEDFORD"
+document = "IBC-2021"
+state_code_name = "Bedford Town Code ch. 92, § 92-9 (local amendments to the IBC)"
+in_force_start = 2024-07-01
+in_force_end = 2027-01-01
+citation = "Bedford Town Code § 92-9 A(1), A(2)"
+source_url = "https://www.bedfordnh.gov/DocumentCenter/View/84/Building-Ordinance-PDF"
+verification = "primary"
+notes = "As for the IRC record."
+
+# Bedford zoning. The ordinance dates from 1953 (recodified 1991); this record is
+# the text as amended through the 2026-03-10 town meeting, the last ch. 275
+# entries in the code's disposition list (Supp. 20), read in the eCode360 download.
+[[adoption]]
+key = "NH-BEDFORD-ZONING-2026"
+jurisdiction = "NH-BEDFORD"
+document = "NH-BEDFORD-ZONING"
+state_code_name = "Bedford Zoning Ordinance (Town Code ch. 275), as amended through 2026-03-10"
+in_force_start = 2026-03-10
+citation = "Bedford Town Code ch. 275; disposition list, Supp. 20"
+source_url = "https://ecode360.com/BE2952"
+verification = "primary"
+notes = "Text read in the eCode360 download of 2026-12-10. The start date is the last zoning amendment in the disposition list, not the ordinance's adoption; amendments adopted since but not yet codified would not be in this text. No end date: the record runs until the next amendment is loaded. Tables 1-6 are eCode360 attachments, loaded as sections \"Table 1\" to \"Table 6\"; the figures are not loaded."
+
+# Montpelier's zoning: the Unified Development Regulations as posted by the city,
+# "as amended through 07-09-2025".
+[[adoption]]
+key = "VT-MONTPELIER-ZONING-2025"
+jurisdiction = "VT-MONTPELIER"
+document = "VT-MONTPELIER-ZONING"
+state_code_name = "Montpelier Unified Development Regulations, as amended through 2025-07-09"
+in_force_start = 2025-07-09
+citation = "Montpelier Unified Development Regulations (adopted 2018-01-03; amended 2024-04-03; interim amendment 2025-07-09)"
+source_url = "https://www.montpelier-vt.org/DocumentCenter/View/10713"
+verification = "primary"
+notes = "Dates read on the city's posted copy: the title page (adopted January 3, 2018, as amended April 3, 2024, interim amendment adopted July 9, 2025) and the page footer (ADOPTED July 9, 2025 / EFFECTIVE July 9, 2025). The 2025 change is an interim amendment; this record has no end date and runs until a later version is loaded. Earlier versions are not recorded."
+
+# Boston's zoning: the Boston Zoning Code as codified by Municode, Update 47.
+[[adoption]]
+key = "MA-BOSTON-ZONING-2026"
+jurisdiction = "MA-BOSTON"
+document = "MA-BOSTON-ZONING"
+state_code_name = "Boston Zoning Code, Municode Update 47, through Text Amendment No. 503"
+in_force_start = 2026-09-14
+citation = "Boston Zoning Code (Municode, Update 47, 2026-10-08)"
+source_url = "https://library.municode.com/ma/boston/codes/redevelopment_authority"
+verification = "primary"
+notes = "Text read in Municode's Word download of 2026-12-11 (footer: Update 47). The start date is the latest amendment cited in the downloaded articles' history notes (Text Amd. No. 503, 9-14-2026), not the code's adoption; amendments adopted since but not yet codified would not be in this text. Only the citywide Articles 1-3, 8, 13-24, 25A and 32 are loaded; a lot in a neighborhood district is governed by that district's article, which is not loaded. No end date: the record runs until the next update is loaded."
+
+# Rhode Island
+[[adoption]]
+key = "RI-SBC1-2018"
+jurisdiction = "RI"
+document = "IBC-2018"
+state_code_name = "RISBC-1 (510-RICR-00-00-1), 2022 version"
+in_force_start = 2022-02-01
+in_force_end = 2025-12-01
+citation = "510-RICR-00-00-1; R.I. Gen. Laws ch. 23-27.3"
+source_url = "https://rules.sos.ri.gov/Regulations/part/510-00-00-1"
+verification = "secondary"
+notes = "Dates from the regulation's version history (read). The 2018 IBC base is from search excerpts (the 2025 proposal called the old code the 2018 version); the prior version's text was not read."
+
+[[adoption]]
+key = "RI-SBC2-2018"
+jurisdiction = "RI"
+document = "IRC-2018"
+state_code_name = "RISBC-2 (510-RICR-00-00-2), 2022 version"
+in_force_start = 2022-02-01
+in_force_end = 2025-12-01
+citation = "510-RICR-00-00-2; R.I. Gen. Laws ch. 23-27.3"
+source_url = "https://rules.sos.ri.gov/Regulations/part/510-00-00-2"
+verification = "secondary"
+notes = "As for RISBC-1 2018."
+
+[[adoption]]
+key = "RI-SBC1-2021"
+jurisdiction = "RI"
+document = "IBC-2021"
+state_code_name = "RISBC-1 (510-RICR-00-00-1)"
+in_force_start = 2025-12-01
+citation = "510-RICR-00-00-1; R.I. Gen. Laws ch. 23-27.3"
+source_url = "https://rules.sos.ri.gov/Regulations/part/510-00-00-1"
+verification = "primary"
+notes = "Regulation page read: adopts the 2021 IBC, effective 2025-12-01. The regulation has no transition provision; Providence (secondary) says projects with 2018-code parent permits had to file associated permits by 2026-03-01."
+
+[[adoption]]
+key = "RI-SBC2-2021"
+jurisdiction = "RI"
+document = "IRC-2021"
+state_code_name = "RISBC-2 (510-RICR-00-00-2)"
+in_force_start = 2025-12-01
+citation = "510-RICR-00-00-2; R.I. Gen. Laws ch. 23-27.3"
+source_url = "https://rules.sos.ri.gov/Regulations/part/510-00-00-2"
+verification = "primary"
+notes = "Regulation page read: adopts the 2021 IRC, effective 2025-12-01. IRC chapter 11 (energy) is deleted and points to RISBC-8."
+
+[[adoption]]
+key = "RI-SBC8-2018"
+jurisdiction = "RI"
+document = "IECC-2018"
+state_code_name = "RISBC-8 (510-RICR-00-00-8), 2022 version"
+in_force_start = 2022-02-01
+in_force_end = 2025-12-01
+citation = "510-RICR-00-00-8"
+source_url = "https://rules.sos.ri.gov/Regulations/part/510-00-00-8"
+verification = "primary"
+notes = "Regulation page read: the prior version adopted the 2018 IECC; version history 2022-02-01 to 2025-12-01. One regulation covers commercial and residential."
+
+[[adoption]]
+key = "RI-SBC8-2024"
+jurisdiction = "RI"
+document = "IECC-2024"
+state_code_name = "RISBC-8 (510-RICR-00-00-8)"
+in_force_start = 2025-12-01
+citation = "510-RICR-00-00-8; R.I. Gen. Laws § 23-27.3-100.1.5.4"
+source_url = "https://rules.sos.ri.gov/Regulations/part/510-00-00-8"
+verification = "primary"
+notes = "Regulation page read: adopts the 2024 IECC, effective 2025-12-01; the statute bars the 2021 IECC. One regulation covers commercial and residential. Electric-ready appendices CH and RK are stated as effective 2025-08-14; not modelled."
+
+# Vermont. Energy has two statewide standards: RBES (residential, scope = residential) and
+# CBES (commercial, scope = commercial).
+[[adoption]]
+key = "VT-FBSC2015-IBC"
+jurisdiction = "VT"
+document = "IBC-2015"
+state_code_name = "Vermont Fire & Building Safety Code (2015)"
+in_force_start = 2016-10-10
+in_force_end = 2025-11-04
+citation = "20 V.S.A. § 2731"
+source_url = "https://burlingtonvt.gov/node/710"
+applies_to = "Public buildings only (20 V.S.A. ch. 173); owner-occupied single-family homes exempt"
+verification = "secondary"
+notes = "IBC 2015 base and the 2016-10-10 start from a Burlington city page and a housing agency blog. The 2025 code's Section 12(2) lets buildings with a permit issued and construction started by 2026-05-03 stay on this code; that is grandfathering of started work, not a choice for new applications, so it is not modelled as concurrency."
+
+[[adoption]]
+key = "VT-FBSC2025-IBC"
+jurisdiction = "VT"
+document = "IBC-2021"
+state_code_name = "Vermont Fire & Building Safety Code (2025), Rule 25P022"
+in_force_start = 2025-11-04
+citation = "20 V.S.A. § 2731; Rule 25P022, Sections 2 and 12"
+source_url = "https://firesafety.vermont.gov/sites/firesafety/files/Rules/2025%20Vermont%20Fire%20&%20Building%20Safety%20Code.pdf"
+applies_to = "Public buildings only (20 V.S.A. ch. 173); owner-occupied single-family homes exempt"
+verification = "primary-snippet"
+notes = "State URL blocked (403); its date seen in a search excerpt. Full text read in a copy hosted by the Town of Wolcott VT: effective 2025-11-04 (Section 12(1)); adopts NFPA 101 2021, NFPA 1 2021, IBC 2021 and IEBC 2021 (Section 2)."
+
+[[adoption]]
+key = "VT-RBES2020"
+jurisdiction = "VT"
+document = "VT-RBES-2020"
+state_code_name = "2020 Vermont Residential Building Energy Standards"
+in_force_start = 2020-09-01
+in_force_end = 2024-07-01
+citation = "30 V.S.A. § 51"
+source_url = "https://energycodes.gov/status/states/vermont"
+applies_to = "One- and two-family and low-rise multifamily dwellings; energy only, self-certified"
+scope = "residential"
+verification = "secondary"
+notes = "2018 IECC base with state amendments, effective 2020-09-01 (US DOE state page). Replaced by the 2024 RBES; reinstated as an option in 2026 (VT-RBES2020-REINSTATED)."
+
+[[adoption]]
+key = "VT-RBES2020-REINSTATED"
+jurisdiction = "VT"
+document = "VT-RBES-2020"
+state_code_name = "2020 Vermont Residential Building Energy Standards (reinstated option)"
+in_force_start = 2026-07-14
+citation = "RBES amendments adopted 2026-04-10, effective 2026-07-14; Executive Order 06-25 (2025-09-17)"
+source_url = "https://publicservice.vermont.gov/efficiency/building-energy-standards/residential-building-energy-standards"
+applies_to = "Optional alternative to the 2024 RBES"
+scope = "residential"
+verification = "primary-snippet"
+notes = "The Department's rule (page excerpt; the page was blocked, 403) lets builders use the 2020 or the 2024 RBES from 2026-07-14. Executive Order 06-25 (2025-09-17, quoted by AIA Vermont) allowed the same earlier; its legal effect before the rule is uncertain, so the rule date is used."
+
+[[adoption]]
+key = "VT-RBES2024"
+jurisdiction = "VT"
+document = "VT-RBES-2024"
+state_code_name = "2024 Vermont Residential Building Energy Standards"
+in_force_start = 2024-07-01
+adopted_date = 2023-06-21
+citation = "30 V.S.A. § 51; Rule 23-018"
+source_url = "https://legislature.vermont.gov/statutes/section/30/002/00051"
+applies_to = "One- and two-family and low-rise multifamily dwellings; energy only, self-certified"
+scope = "residential"
+verification = "primary-snippet"
+notes = "Applicability read in the statute. Start and adoption date from Department correspondence (search excerpt) and AIA Vermont. Since 2026-07-14 the 2020 RBES is an allowed alternative."
+
+[[adoption]]
+key = "VT-CBES2020"
+jurisdiction = "VT"
+document = "VT-CBES-2020"
+state_code_name = "2020 Vermont Commercial Building Energy Standards"
+in_force_start = 2020-09-01
+in_force_end = 2024-07-01
+citation = "30 V.S.A. § 53"
+source_url = "https://energycodes.gov/status/states/vermont"
+applies_to = "Commercial buildings and residential buildings over three stories; energy only"
+scope = "commercial"
+verification = "secondary"
+notes = "2018 IECC and ASHRAE 90.1-2016 base, effective 2020-09-01 (US DOE state page). Rule 25P048 reinstates it as an option alongside the 2024 CBES, but its effective date was not found, so the reinstatement is not recorded."
+
+[[adoption]]
+key = "VT-CBES2024"
+jurisdiction = "VT"
+document = "VT-CBES-2024"
+state_code_name = "2024 Vermont Commercial Building Energy Standards"
+in_force_start = 2024-07-01
+citation = "30 V.S.A. § 53; Rule 23-019"
+source_url = "https://legislature.vermont.gov/Documents/2024/WorkGroups/LCAR/22-P29%20-%20Vermnt%20Commercial%20Building%20Energy%20Standards%20(CBES)%20Amendments/Department's%20Written%20Determination/W~Ben%20Civiletti~22-P29%20-%20Department's%20Written%20Determination~7-3-2024.pdf"
+applies_to = "Commercial buildings and residential buildings over three stories; energy only"
+scope = "commercial"
+verification = "primary"
+notes = "Department letter to LCAR (2024-07-02, read): 'Rule 23-019 which is effective July 1, 2024'. 2021 IECC base with state amendments (NAHB, secondary). Rule 25P048 (Secretary of State page: Adopted, no dates shown) makes the 2020 CBES an allowed alternative; date unknown, check by hand."
+
+# ---------------------------------------------------------------- towns
+
+[[town]]
+id = "NH-BEDFORD"
+notes = "Town Code ch. 92, § 92-9 (read in full) adopts no fixed edition: it enforces 'the current edition of the International Building Code referenced in RSA 155-A, as amended by the State Building Code Review Board', and the same for the IRC, IMC and IPC. § 92-9(C): updated editions take effect in Bedford on the state's effective date; § 92-9(D): they apply to complete permit applications received from the next day. The town's Codes page (https://www.bedfordnh.gov/195/Codes, undated) still lists the 2021 editions. Local amendments in § 92-9: IBC — added architect/engineer construction-phase duties and discipline-specific licensing for design professionals; IBC projects must meet ABFDC-NH and ADAAG; IPC — 130 °F maximum hot water at fixtures with an ASSE 1017 tempering device; IRC — design values wind 90 mph, ground snow load 70 psf, weathering severe, frost depth 48 in, termite slight to moderate, winter design temperature 0 °F, seismic category C; stairway lighting switches where a stair has six or more risers; 5/8 in. Type X gypsum board in place of 1/2 in. for garage separation; all appendices of the state codes adopted (more stringent rule governs on conflict); International Property Maintenance Code adopted except for owner-occupied single dwellings. The PDF's file metadata is dated 2013, so later amendments may be missing; the current codified text on ecode360 (https://ecode360.com/BE2952) could not be read."
+source_url = "https://www.bedfordnh.gov/DocumentCenter/View/84/Building-Ordinance-PDF"
+verification = "primary"
+
+[[town]]
+id = "VT-MONTPELIER"
+notes = "A permit guide says the city Building Inspector enforces the state code and the city's building regulations (City Code ch. 4). The city code was not read; treat any local building ordinance as unconfirmed."
+source_url = "https://www.jaspector.com/permits/vermont/washington/montpelier"
+verification = "secondary"

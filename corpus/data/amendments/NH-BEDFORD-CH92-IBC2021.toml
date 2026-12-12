@@ -1,0 +1,31 @@
+# Bedford, NH local additions to the 2021 IBC (Town Code § 92-9 A(1), A(2)).
+# The ordinance names no IBC section numbers, so the additions get local
+# numbers under "BEDFORD 92-9".
+
+[set]
+adoption = "NH-BEDFORD-CH92-IBC2021"
+source_url = "https://www.bedfordnh.gov/DocumentCenter/View/84/Building-Ordinance-PDF"
+
+[[op]]
+ord = 1
+operation = "add"
+target = "BEDFORD 92-9.A.1.a"
+title = "Architect/engineer responsibilities during construction (Bedford)"
+ref = "Bedford Town Code § 92-9 A(1)(a)"
+text = "When the laws of the State of New Hampshire require that construction documents be prepared by registered architects or engineers or the plans do not meet the prescriptive requirements of the code, the registered architects or engineers who have prepared plans, computations and specifications or the registered architects or registered engineers who have been retained to perform construction phase services shall perform the following tasks for the portion of the work for which they are directly responsible: [1] Review, for conformance to the design concept, shop drawings, samples and other submittals, which are submitted by the contractor in accordance with the requirements of the construction documents. [2] Review and approval of the quality control procedures for all code-required controlled materials, structural tests and special inspections. [3] Be present at intervals appropriate to the stage of construction to become generally familiar with the progress and quality of the work and to determine, in general, if the work is being performed in a manner consistent with the construction documents and accepted engineering practice standards. [4] The design professional shall submit to the Building Department documentation verifying compliance with the above requirements at regular intervals, which shall be noted at the time of permit issuance. [5] The tasks listed in this section are in addition to requirements for structural observation or other duties specified in Section 1704, Section 1709 or elsewhere in the adopted International Building Code."
+
+[[op]]
+ord = 2
+operation = "add"
+target = "BEDFORD 92-9.A.1.b"
+title = "Architect/engineer qualifications (Bedford)"
+ref = "Bedford Town Code § 92-9 A(1)(b)"
+text = "When the requirements of codes dictate there shall be design professionals preparing plans, those professionals shall have their license based upon the discipline required for the plans being prepared. Any design professional wishing to stamp plans for a discipline other than the one his or her license is based upon may be required to submit additional documentation validating his or her competency in the additional area of design."
+
+[[op]]
+ord = 3
+operation = "add"
+target = "BEDFORD 92-9.A.2"
+title = "Accessibility compliance (Bedford)"
+ref = "Bedford Town Code § 92-9 A(2)"
+text = "Projects controlled by the International Building Code shall comply with the Architectural Barrier-Free Design Code for New Hampshire (ABFDC-NH) and the Americans With Disability Act Accessibility Guidelines (ADAAG), as adopted by the ABFDC-NH, where required by state law and by code section. The design professional of record shall be required to verify compliance."

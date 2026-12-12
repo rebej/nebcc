@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="863" height="584" viewBox="0 0 863 584" role="img" aria-label="Another state, another answer">
+<rect width="863" height="584" rx="8" fill="#202124"/>
+<rect width="863" height="30" rx="8" fill="#3c4043"/>
+<rect y="22" width="863" height="8" fill="#3c4043"/>
+<circle cx="18" cy="15" r="5" fill="#f28b82"/><circle cx="36" cy="15" r="5" fill="#fdd663"/><circle cx="54" cy="15" r="5" fill="#81c995"/>
+<text x="431.5" y="20" fill="#bdc1c6" text-anchor="middle" font-family="sans-serif" font-size="13">Another state, another answer</text>
+<g font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="14" fill="#e8eaed">
+<text x="16" y="58" fill="#81c995" xml:space="preserve">$ just check-project examples/boston-short-term-rental.toml</text>
+<text x="16" y="76" xml:space="preserve">Owner-occupied short-term rental, Boston MA (example)</text>
+<text x="16" y="94" xml:space="preserve">  Dorchester Ave, Boston, MA 02125; permit 2025-03-01; residential</text>
+<text x="16" y="112" xml:space="preserve">  Massachusetts &gt; Boston: IRC-2021 with MA-780CMR10-IRC</text>
+<text x="16" y="130" xml:space="preserve">  snapshot 60 MA-BOSTON/residential/2025-03-01/c78127acbc0b (5,292 sections: 337 state, 0 town)</text>
+<text x="16" y="148" xml:space="preserve"></text>
+<text x="16" y="166" xml:space="preserve"><tspan fill="#f28b82" font-weight="bold">FAIL</tspan>        R313.2 @513673ab state  #1599</text>
+<text x="16" y="184" xml:space="preserve">            Primarily owner-occupied one- and two-family dwellings and accessory spaces that are</text>
+<text x="16" y="202" xml:space="preserve">            newly built as, or began use on or after October 17, 2017 as, short-term rental lodging</text>
+<text x="16" y="220" xml:space="preserve">            houses shall have an automatic sprinkler system per NFPA 13D.</text>
+<text x="16" y="238" xml:space="preserve">            str.sprinkler_nfpa_13d = false; needs str.sprinkler_nfpa_13d</text>
+<text x="16" y="256" xml:space="preserve">            [code text: not shown, code text stays local]</text>
+<text x="16" y="274" xml:space="preserve"><tspan fill="#fdd663" font-weight="bold">NEEDS DATA</tspan>  R314.9 @844f3a45 state  #1613</text>
+<text x="16" y="292" xml:space="preserve">            If there is a common basement, a separate interconnected system of smoke detectors,</text>
+<text x="16" y="310" xml:space="preserve">            including detectors on the stairway side of all doors leading to interior stairways,</text>
+<text x="16" y="328" xml:space="preserve">            shall be provided to the basement level only.</text>
+<text x="16" y="346" xml:space="preserve">            check needs alarms.basement_separate_interconnected_system</text>
+<text x="16" y="364" xml:space="preserve"><tspan fill="#81c995" font-weight="bold">PASS</tspan>        R111.5.2 @ecd3a37b state  #1135</text>
+<text x="16" y="382" xml:space="preserve">            A placard showing egress paths and available guest rooms shall be posted on floors with</text>
+<text x="16" y="400" xml:space="preserve">            Short Term Rental Guest Rooms.</text>
+<text x="16" y="418" xml:space="preserve">            str.floors_with_guest_rooms_without_placard = 0</text>
+<text x="16" y="436" xml:space="preserve"><tspan fill="#81c995" font-weight="bold">PASS</tspan>        R315.1.1 @6a124009 state  #1614</text>
+<text x="16" y="454" xml:space="preserve">            Carbon monoxide alarms shall be listed to both UL 2034 and UL 2075.</text>
+<text x="16" y="472" xml:space="preserve">            alarms.co_listed_ul2034 = true; alarms.co_listed_ul2075 = true</text>
+<text x="16" y="490" xml:space="preserve"></text>
+<text x="16" y="508" xml:space="preserve">1 fail  1 needs data  2 pass  12 manual</text>
+<text x="16" y="526" xml:space="preserve">12 applicable controls have no automated check: --manual lists them</text>
+<text x="16" y="544" xml:space="preserve">This is research help, not a code determination. The local building official has the final say on</text>
+<text x="16" y="562" xml:space="preserve">which code applies and how it is read; confirm with the town before relying on it.</text>
+</g>
+</svg>

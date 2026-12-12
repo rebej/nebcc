@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="872" height="440" viewBox="0 0 872 440" role="img" aria-label="The effective code: base, state and town layers">
+<rect width="872" height="440" rx="8" fill="#202124"/>
+<rect width="872" height="30" rx="8" fill="#3c4043"/>
+<rect y="22" width="872" height="8" fill="#3c4043"/>
+<circle cx="18" cy="15" r="5" fill="#f28b82"/><circle cx="36" cy="15" r="5" fill="#fdd663"/><circle cx="54" cy="15" r="5" fill="#81c995"/>
+<text x="436.0" y="20" fill="#bdc1c6" text-anchor="middle" font-family="sans-serif" font-size="13">The effective code: base, state and town layers</text>
+<g font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="14" fill="#e8eaed">
+<text x="16" y="58" fill="#81c995" xml:space="preserve">$ just snapshot NH-BEDFORD --code residential --date 2025-03-01</text>
+<text x="16" y="76" xml:space="preserve">snapshot 7  NH-BEDFORD/residential/2025-03-01/871fdde50019  (unchanged, reused)</text>
+<text x="16" y="94" xml:space="preserve">  base document: IRC-2021</text>
+<text x="16" y="112" xml:space="preserve">  merkle root:   871fdde50019152b34a52b686ea6b2f7777d783cde6d5f8e5d88a14454f82af3</text>
+<text x="16" y="130" xml:space="preserve">  sections:      4035  base 3996, state 36, town 3</text>
+<text x="16" y="148" xml:space="preserve">  layers:        NH-SBC2021-IRC, NH-BEDFORD-CH92-IRC2021</text>
+<text x="16" y="166" xml:space="preserve">  <tspan fill="#fdd663" font-weight="bold">warning:</tspan> New Hampshire allows only administrative local amendments (RSA 155-A:2; RSA 155-A:3);</text>
+<text x="16" y="184" xml:space="preserve">           Bedford&#x27;s technical amendments are applied as recorded but may not be enforceable</text>
+<text x="16" y="202" xml:space="preserve">  <tspan fill="#fdd663" font-weight="bold">warning:</tspan> NH state amendments come from the Board&#x27;s courtesy summary (effective 2025-07-01), not</text>
+<text x="16" y="220" xml:space="preserve">           the ratified exhibits; the legal text is HB 1059 (2024) and HB 134 (2025).</text>
+<text x="16" y="238" xml:space="preserve">  <tspan fill="#fdd663" font-weight="bold">warning:</tspan> The summary lists RE-21-35-25 as new for 2025-07-01 but does not mark its text; it is not</text>
+<text x="16" y="256" xml:space="preserve">           applied.</text>
+<text x="16" y="274" xml:space="preserve">  <tspan fill="#fdd663" font-weight="bold">warning:</tspan> not fully applied: NH RE-21-07-23 (summary p. 76): R313.2: placed approximately (wording</text>
+<text x="16" y="292" xml:space="preserve">           differs from the base text) near […]</text>
+<text x="16" y="310" xml:space="preserve">  <tspan fill="#fdd663" font-weight="bold">warning:</tspan> not fully applied: NH RE-21-11-23 (summary p. 77): P2603.5.1: placed approximately</text>
+<text x="16" y="328" xml:space="preserve">           (wording differs from the base text) near […]</text>
+<text x="16" y="346" xml:space="preserve">  <tspan fill="#fdd663" font-weight="bold">warning:</tspan> not fully applied: NH RE-21-12-23 (summary p. 77): P2903.10: placed approximately</text>
+<text x="16" y="364" xml:space="preserve">           (wording differs from the base text) near […]</text>
+<text x="16" y="382" xml:space="preserve">  <tspan fill="#fdd663" font-weight="bold">warning:</tspan> not fully applied: NH RE-21-24-23 (summary p. 78): not applied (Chapter 44 (referenced</text>
+<text x="16" y="400" xml:space="preserve">           standards) is not parsed into sections; NH updates ASHRAE 34 to 2022 and adds CEN EN</text>
+<text x="16" y="418" xml:space="preserve">           303-5)</text>
+</g>
+</svg>

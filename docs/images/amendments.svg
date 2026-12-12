@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="972" height="836" viewBox="0 0 972 836" role="img" aria-label="What the state and the town changed">
+<rect width="972" height="836" rx="8" fill="#202124"/>
+<rect width="972" height="30" rx="8" fill="#3c4043"/>
+<rect y="22" width="972" height="8" fill="#3c4043"/>
+<circle cx="18" cy="15" r="5" fill="#f28b82"/><circle cx="36" cy="15" r="5" fill="#fdd663"/><circle cx="54" cy="15" r="5" fill="#81c995"/>
+<text x="486.0" y="20" fill="#bdc1c6" text-anchor="middle" font-family="sans-serif" font-size="13">What the state and the town changed</text>
+<g font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="14" fill="#e8eaed">
+<text x="16" y="58" fill="#81c995" xml:space="preserve">$ just amendments-view NH-BEDFORD --code residential --date 2025-03-01</text>
+<text x="16" y="76" xml:space="preserve">NH-BEDFORD residential code on 2025-03-01: snapshot 7 NH-BEDFORD/residential/2025-03-01/871fdde50019</text>
+<text x="16" y="94" xml:space="preserve">layers: IRC-2021 (base) → NH-SBC2021-IRC (state, 1392 operations) → NH-BEDFORD-CH92-IRC2021 (town, 3 operations)</text>
+<text x="16" y="112" xml:space="preserve">replaying the layers reproduces the snapshot&#x27;s Merkle root 871fdde50019</text>
+<text x="16" y="130" xml:space="preserve">net change from the base: 18 added, 1355 deleted, 21 replaced</text>
+<text x="16" y="148" xml:space="preserve"></text>
+<text x="16" y="166" xml:space="preserve">STATE  NH-SBC2021-IRC</text>
+<text x="16" y="184" xml:space="preserve">  HB 1059 (2024), Laws 2024 ch. 323; amendments approved by the board as of 2024-05-10; RSA 155-A:2</text>
+<text x="16" y="202" xml:space="preserve">  I</text>
+<text x="16" y="220" xml:space="preserve">  NH RE-21-10-23 (summary p. 77): deleted 538 sections, 2415.7.3 … Table G2439.7.4.1; replaced</text>
+<text x="16" y="238" xml:space="preserve">      G2401.1</text>
+<text x="16" y="256" xml:space="preserve">  NH RE-21-15-23 (summary p. 78): deleted 632 sections, E3401.1 … Table E4303.2; added Chapter 34-43</text>
+<text x="16" y="274" xml:space="preserve">      (NH)</text>
+<text x="16" y="292" xml:space="preserve">  NH RE-21-26-23 (summary p. 77): deleted 185 sections, N1101.2 … Table R1102.1.2; replaced N1101.1</text>
+<text x="16" y="310" xml:space="preserve">  NH RE-21-01-23 (summary p. 73): replaced R101.1</text>
+<text x="16" y="328" xml:space="preserve">  NH RE-21-02-23 (summary p. 73): added R101.3.1</text>
+<text x="16" y="346" xml:space="preserve">  NH RE-21-25-23 (summary p. 73): added 8 sections, R102.4.3 … R102.4.10</text>
+<text x="16" y="364" xml:space="preserve">  NH RE-21-17-23 (summary p. 73): added R102.5.1, R102.5.1.1, R102.5.1.2</text>
+<text x="16" y="382" xml:space="preserve">  NH RE-21-03-23-R1 (summary p. 74): replaced R105.2</text>
+<text x="16" y="400" xml:space="preserve">  NH RE-21-04-23-R1 and RE-21-32-23-R2 (summary p. 74): added R202:BIOMASS, R202:BIOMASS FUEL,</text>
+<text x="16" y="418" xml:space="preserve">      R202:RECOVERY HOUSE</text>
+<text x="16" y="436" xml:space="preserve">  NH RE-21-04-23-R1 and RE-21-20-23 (summary p. 74): replaced R202:BUILDING DRAIN, R202:BUILDING</text>
+<text x="16" y="454" xml:space="preserve">      SEWER</text>
+<text x="16" y="472" xml:space="preserve">  NH RE-21-05-23-R1 (summary p. 75): replaced Table R301.2</text>
+<text x="16" y="490" xml:space="preserve">  NH RE-21-27-23 (summary p. 75): replaced R302.13</text>
+<text x="16" y="508" xml:space="preserve">  NH RE-21-06-23 (summary p. 75): replaced R310.1</text>
+<text x="16" y="526" xml:space="preserve">  NH RE-21-07-23 (summary p. 76): replaced R313.2; added R313.2.2</text>
+<text x="16" y="544" xml:space="preserve">  NH RE-21-31-23 (summary p. 76): added R320.3</text>
+<text x="16" y="562" xml:space="preserve">  NH RE-21-18-23-R1 (summary p. 76): replaced R324.6, R324.6.1, R324.6.2</text>
+<text x="16" y="580" xml:space="preserve">  NH RE-21-08-23 (summary p. 77): replaced M2001.1.1</text>
+<text x="16" y="598" xml:space="preserve">  NH RE-21-11-23 (summary p. 77): replaced P2603.5.1</text>
+<text x="16" y="616" xml:space="preserve">  NH RE-21-12-23 (summary p. 77): replaced P2903.10</text>
+<text x="16" y="634" xml:space="preserve">  NH RE-21-13-23 (summary p. 77): replaced P3003.9.2</text>
+<text x="16" y="652" xml:space="preserve">  NH RE-21-14-23 (summary p. 78): replaced P3103.1.1</text>
+<text x="16" y="670" xml:space="preserve">  NH RE-21-33-24-R1 (summary p. 78): replaced AQ102:TINY HOUSE</text>
+<text x="16" y="688" xml:space="preserve"></text>
+<text x="16" y="706" xml:space="preserve">TOWN  NH-BEDFORD-CH92-IRC2021</text>
+<text x="16" y="724" xml:space="preserve">  Bedford Town Code § 92-9 A(4)(b)</text>
+<text x="16" y="742" xml:space="preserve">  Bedford Town Code § 92-9 A(4)(b)[1]: appended to Table R301.2</text>
+<text x="16" y="760" xml:space="preserve">  Bedford Town Code § 92-9 A(4)(b)[2]: edited R303.7</text>
+<text x="16" y="778" xml:space="preserve">  Bedford Town Code § 92-9 A(4)(b)[3]: edited Table R302.6</text>
+<text x="16" y="796" xml:space="preserve"></text>
+<text x="16" y="814" xml:space="preserve">Show one section&#x27;s history: add its number, e.g. R303.7. --html writes every change to one page.</text>
+</g>
+</svg>

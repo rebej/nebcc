@@ -1,0 +1,16 @@
+# Massachusetts amendments to the 2021 IBC (780 CMR, 10th edition): Chapter 1
+# Scope and Administration (Unique to Massachusetts) from the Secretary of the
+# Commonwealth's PDF, and the amendments to chapters 2-35 from mass.gov's
+# unofficial chapter copies (sources/documents/ma.toml: MA-780CMR1 and
+# MA-780CMR-IBC; corpus/amend/readers/ma_780cmr.py).
+# Built locally from your downloaded copies and never committed (docs/licensing.md).
+
+[set]
+adoption  = "MA-780CMR10-IBC"
+generator = "ma-780cmr"
+source    = ["MA-780CMR1", "MA-780CMR-IBC"]
+code      = "IBC"
+label     = "780 CMR"
+caveats = [
+  "Chapters 2-35 are read from mass.gov's copies, which the Commonwealth marks unofficial; the official text is the Massachusetts Register.",
+]

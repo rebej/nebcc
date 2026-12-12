@@ -1,0 +1,12 @@
+# New Hampshire amendments to the 2021 IBC, generated from the Building Code
+# Review Board's courtesy summary (sources/documents/nh.toml: NH-AMEND-2021).
+# Built locally from your downloaded copy; never committed (docs/licensing.md).
+
+[set]
+adoption  = "NH-SBC2021-IBC"
+generator = "nh-summary"
+source    = "NH-AMEND-2021"
+code      = "IBC"
+caveats = [
+  "NH state amendments come from the Board's courtesy summary (effective 2025-07-01), not the ratified exhibits; the legal text is HB 1059 (2024) and HB 134 (2025).",
+]

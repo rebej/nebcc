@@ -1,0 +1,21 @@
+# Vermont. Schema: see icc.toml.
+
+[[source]]
+id        = "VT-MONTPELIER-ZONING"
+code      = "MONTPELIER-ZONING"
+kind      = "ordinance"
+reader    = "montpelier-udr"
+title     = "Montpelier Unified Development Regulations (adopted 2018-01-03, as amended 2024-04-03, interim amendment 2025-07-09)"
+edition   = "2025-07-09"
+publisher = "City of Montpelier, VT"
+page      = "https://www.montpelier-vt.org/DocumentCenter/View/10713"
+get       = "direct"
+dir       = "vt/montpelier/udr-2025"
+licence   = "Municipal regulation. Kept local, not committed."
+status    = "loaded: sections and subsections, figures that are tables (dimensional standards, the use table) and the Chapter 510 defined terms"
+
+[[source.file]]
+name     = "udr.pdf"
+url      = "https://www.montpelier-vt.org/DocumentCenter/View/10713"
+original = "Unified Development Regulations (as amended through 07-09-2025)"
+role     = "the city's posted copy, 'as amended through 07-09-2025' (title page: adopted and effective July 9, 2025)"

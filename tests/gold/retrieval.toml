@@ -1,0 +1,376 @@
+# Retrieval gold set. Section numbers only; no code text.
+# Each question names its snapshot by label (town/code/permit date), which means the snapshot built from today's
+# corpus, so the set follows re-ingested or regenerated text instead of pinning one database's ids.
+
+# ---------- NH-BEDFORD/residential/2025-03-01: Bedford residential ----------
+
+[[question]]
+id = "bedford-res-deck-ledger"
+snapshot = "NH-BEDFORD/residential/2025-03-01"
+question = "what size bolts and spacing attach a deck ledger to the house"
+expect = ["R507.9.1.3", "Table R507.9.1.3(1)"]
+note = "Ledger-to-band-joist fastener section plus its connection table. Base text."
+
+[[question]]
+id = "bedford-res-baluster-spacing"
+snapshot = "NH-BEDFORD/residential/2025-03-01"
+question = "how far apart can the pickets on my deck railing be"
+expect = ["R312.1.3"]
+note = "Guard opening limit (sphere test). Base text."
+
+[[question]]
+id = "bedford-res-smoke-alarm-locations"
+snapshot = "NH-BEDFORD/residential/2025-03-01"
+question = "which rooms in a house need a smoke detector"
+expect = ["R314.3", "R314.2"]
+note = "Smoke alarm locations; R314.2 is the general where-required parent. Base text."
+
+[[question]]
+id = "bedford-res-stair-riser"
+snapshot = "NH-BEDFORD/residential/2025-03-01"
+question = "tallest allowed step rise for the stairs in a new house"
+expect = ["R311.7.5.1"]
+note = "Riser height limit. Base text."
+
+[[question]]
+id = "bedford-res-stair-tread"
+snapshot = "NH-BEDFORD/residential/2025-03-01"
+question = "shallowest stair step depth allowed for a home staircase"
+expect = ["R311.7.5.2"]
+note = "Tread depth minimum. Base text."
+
+[[question]]
+id = "bedford-res-ceiling-height"
+snapshot = "NH-BEDFORD/residential/2025-03-01"
+question = "how low can the ceiling be in a bedroom or living room"
+expect = ["R305.1"]
+note = "Minimum ceiling height for habitable space. Base text (IRC, not IBC 1208.2)."
+
+[[question]]
+id = "bedford-res-egress-window-size"
+snapshot = "NH-BEDFORD/residential/2025-03-01"
+question = "how big must the window be that a person can climb out of in an emergency"
+expect = ["R310.2.1"]
+note = "Net clear opening size. Base text."
+
+[[question]]
+id = "bedford-res-basement-bedroom-escape"
+snapshot = "NH-BEDFORD/residential/2025-03-01"
+question = "if I finish a basement and add a bedroom, do I need a way out other than the stairs"
+expect = ["R310.1"]
+note = "AMENDED (state). Escape opening required for basements and sleeping rooms; NH wording adds sprinkler-based exceptions."
+
+[[question]]
+id = "bedford-res-frost-footing"
+snapshot = "NH-BEDFORD/residential/2025-03-01"
+question = "how deep do I dig footings so they will not heave in winter"
+expect = ["R403.1.4.1"]
+note = "Frost protection of footings. Base text; depth value comes from the town's climate table."
+
+[[question]]
+id = "bedford-res-handrail-height"
+snapshot = "NH-BEDFORD/residential/2025-03-01"
+question = "what height should the grab rail along a staircase be mounted at"
+expect = ["R311.7.8.1"]
+note = "Handrail height range. Base text."
+
+[[question]]
+id = "bedford-res-garage-separation"
+snapshot = "NH-BEDFORD/residential/2025-03-01"
+question = "what wall board separates an attached garage from the house in Bedford"
+expect = ["R302.6", "Table R302.6"]
+note = "AMENDED (town for the table). Bedford requires heavier Type X board; R302.6 itself is base."
+
+[[question]]
+id = "bedford-res-dryer-duct-length"
+snapshot = "NH-BEDFORD/residential/2025-03-01"
+question = "longest run of vent pipe allowed from a clothes dryer to the outside"
+expect = ["M1502.4.6", "M1502.4.6.1"]
+note = "Duct length rules. Earlier expectation M1502.4.5 was wrong: that section is about booster fans in this edition. Base text."
+
+[[question]]
+id = "bedford-res-co-alarm-location"
+snapshot = "NH-BEDFORD/residential/2025-03-01"
+question = "where do I have to put carbon monoxide detectors in my home"
+expect = ["R315.3", "R315.1"]
+note = "CO alarm location in dwelling units; R315.1 is the general section. Base text."
+
+[[question]]
+id = "bedford-res-gfci-bathroom-no-answer"
+snapshot = "NH-BEDFORD/residential/2025-03-01"
+question = "do bathroom receptacles need ground fault protection"
+expect = []
+no_answer = true
+note = "NH deleted the electrical chapters, so no section in this snapshot answers this. Search must not return anything from outside the snapshot."
+
+[[question]]
+id = "bedford-res-sprinklers-required"
+snapshot = "NH-BEDFORD/residential/2025-03-01"
+question = "do I have to put fire sprinklers in a new single-family home or duplex"
+expect = ["R313.2"]
+note = "AMENDED (state). NH says sprinklers are not required."
+
+[[question]]
+id = "bedford-res-vent-above-roof"
+snapshot = "NH-BEDFORD/residential/2025-03-01"
+question = "how high must a plumbing vent stack stick up past the shingles"
+expect = ["P3103.1.1"]
+note = "AMENDED (state). NH raises the minimum above the roof to 18 inches (base is 6)."
+
+[[question]]
+id = "bedford-res-stair-light-switch"
+snapshot = "NH-BEDFORD/residential/2025-03-01"
+question = "do I need light switches at the top and bottom of the stairs"
+expect = ["R303.7"]
+note = "AMENDED (town). Stairway lighting and switch control."
+
+[[question]]
+id = "bedford-res-worker-toilet"
+snapshot = "NH-BEDFORD/residential/2025-03-01"
+question = "does a job site need a portable toilet for the crew"
+expect = ["R101.3.1"]
+note = "AMENDED (state). Toilet facilities for construction workers."
+
+[[question]]
+id = "bedford-res-tiny-house-size"
+snapshot = "NH-BEDFORD/residential/2025-03-01"
+question = "how big can a tiny house be"
+expect = ["AQ102:TINY HOUSE"]
+note = "AMENDED (state). Definition caps habitable area at 600 sq ft excluding lofts."
+
+[[question]]
+id = "bedford-res-fuel-gas"
+snapshot = "NH-BEDFORD/residential/2025-03-01"
+question = "which rules cover gas piping and gas appliances in a house here"
+expect = ["G2401.1", "R102.4.4"]
+note = "AMENDED (state). Fuel gas goes to the NH fire code instead of the IRC gas chapters."
+
+[[question]]
+id = "bedford-res-energy-code"
+snapshot = "NH-BEDFORD/residential/2025-03-01"
+question = "where do I find the insulation and energy efficiency requirements for a house"
+expect = ["N1101.1", "R102.4.9"]
+note = "AMENDED (state). Energy chapter points to the NH-adopted energy code."
+
+[[question]]
+id = "bedford-res-sewer-depth"
+snapshot = "NH-BEDFORD/residential/2025-03-01"
+question = "how far below ground must the line from the house to the town sewer be buried"
+expect = ["P2603.5.1"]
+note = "AMENDED (state). Minimum cover for building sewers."
+
+[[question]]
+id = "bedford-res-hose-bibb-freeze"
+snapshot = "NH-BEDFORD/residential/2025-03-01"
+question = "outdoor faucet that will not freeze, what extra valve is needed inside"
+expect = ["P2903.10"]
+note = "AMENDED (state). Stop-and-waste valve for freeze-prone hose bibbs."
+
+[[question]]
+id = "bedford-res-shed-permit"
+snapshot = "NH-BEDFORD/residential/2025-03-01"
+question = "can I build a small backyard storage shed without a permit"
+expect = ["R105.2"]
+note = "AMENDED (state). Permit exemptions list, with the 200 sq ft accessory structure item."
+
+[[question]]
+id = "bedford-res-floor-underside-protection"
+snapshot = "NH-BEDFORD/residential/2025-03-01"
+question = "do the floor joists over the basement need drywall on the underside"
+expect = ["R302.13"]
+note = "AMENDED (state). Fire protection of floor assemblies that are not otherwise rated."
+
+[[question]]
+id = "bedford-res-solar-roof-pathways"
+snapshot = "NH-BEDFORD/residential/2025-03-01"
+question = "firefighter walkways needed on a roof with solar panels"
+expect = ["R324.6", "R324.6.1"]
+note = "AMENDED (state). Roof access and pathways for photovoltaic arrays."
+
+[[question]]
+id = "bedford-res-egress-door-width"
+snapshot = "NH-BEDFORD/residential/2025-03-01"
+question = "how wide must the main exit door of a house be"
+expect = ["R311.2"]
+note = "Egress door clear width. Base text."
+
+# ---------- NH-BEDFORD/building/2025-08-01: Bedford building (IBC) ----------
+
+[[question]]
+id = "bedford-bld-foam-interior-finish"
+snapshot = "NH-BEDFORD/building/2025-08-01"
+question = "can I leave foam insulation boards exposed as the finish on an interior wall"
+expect = ["803.4"]
+note = "Foam plastic as interior finish. Base text."
+
+[[question]]
+id = "bedford-bld-office-live-load"
+snapshot = "NH-BEDFORD/building/2025-08-01"
+question = "design floor load in pounds per square foot for an office"
+expect = ["Table 1607.1", "1607.1"]
+note = "Live load table plus its parent section. Base text."
+
+[[question]]
+id = "bedford-bld-ceiling-height"
+snapshot = "NH-BEDFORD/building/2025-08-01"
+question = "minimum clear height of the ceiling in a commercial corridor or occupied room"
+expect = ["1208.2"]
+note = "Base text."
+
+[[question]]
+id = "bedford-bld-frost-foundation"
+snapshot = "NH-BEDFORD/building/2025-08-01"
+question = "do foundations of a new commercial building have to go below the frost line"
+expect = ["1809.5"]
+note = "Base text."
+
+[[question]]
+id = "bedford-bld-handrail-height"
+snapshot = "NH-BEDFORD/building/2025-08-01"
+question = "how high above the stair nosings do railings for a public building go"
+expect = ["1014.2"]
+note = "Base text."
+
+[[question]]
+id = "bedford-bld-co-detection"
+snapshot = "NH-BEDFORD/building/2025-08-01"
+question = "when does a new building need carbon monoxide detection"
+expect = ["915.1"]
+note = "Base text."
+
+[[question]]
+id = "bedford-bld-nfpa13-sprinkler-design"
+snapshot = "NH-BEDFORD/building/2025-08-01"
+question = "which standard do I design a full-building sprinkler system to"
+expect = ["903.3.1.1"]
+note = "AMENDED (state). NFPA 13 sprinkler systems, NH modifies it."
+
+[[question]]
+id = "bedford-bld-escape-openings-r3"
+snapshot = "NH-BEDFORD/building/2025-08-01"
+question = "do houses and small group homes covered by the building code need windows to climb out of in a fire"
+expect = ["1031.2"]
+note = "AMENDED (state). Emergency escape and rescue openings, occupancies where required."
+
+[[question]]
+id = "bedford-bld-roof-equipment-access"
+snapshot = "NH-BEDFORD/building/2025-08-01"
+question = "how do workers reach rooftop mechanical units that are over 16 feet up"
+expect = ["1011.12.3"]
+note = "AMENDED (state). Access to equipment on roofs or elevated structures."
+
+[[question]]
+id = "bedford-bld-accessible-entrances"
+snapshot = "NH-BEDFORD/building/2025-08-01"
+question = "what share of a building's public front doors must be wheelchair accessible"
+expect = ["1105.1"]
+note = "AMENDED (state). NH sets 60 percent."
+
+[[question]]
+id = "bedford-bld-event-tent-permit"
+snapshot = "NH-BEDFORD/building/2025-08-01"
+question = "do we need a permit for a temporary party tent for a wedding"
+expect = ["3103.1.2"]
+note = "AMENDED (state). Temporary structure permit, with NH exception for small event tents."
+
+[[question]]
+id = "bedford-bld-design-professional-duties"
+snapshot = "NH-BEDFORD/building/2025-08-01"
+question = "what must the architect or engineer do during construction in Bedford"
+expect = ["BEDFORD 92-9.A.1.a"]
+note = "AMENDED (town). Design professional responsibilities during construction."
+
+[[question]]
+id = "bedford-bld-accessibility-compliance"
+snapshot = "NH-BEDFORD/building/2025-08-01"
+question = "which barrier-free and ADA rules apply to commercial projects in Bedford"
+expect = ["BEDFORD 92-9.A.2"]
+note = "AMENDED (town). Accessibility compliance."
+
+[[question]]
+id = "bedford-bld-door-width"
+snapshot = "NH-BEDFORD/building/2025-08-01"
+question = "smallest clear width of a door in an exit path"
+expect = ["1010.1.1"]
+note = "Size of doors. Base text."
+
+[[question]]
+id = "bedford-bld-travel-distance"
+snapshot = "NH-BEDFORD/building/2025-08-01"
+question = "how far can someone walk to reach an exit in an office building"
+expect = ["1017.2", "Table 1017.2"]
+note = "Exit access travel distance limit and its table. Base text."
+
+# ---------- MA-BOSTON/residential/2025-06-01: Boston residential (IRC, unamended) ----------
+
+[[question]]
+id = "boston-res-gfci-bathroom"
+snapshot = "MA-BOSTON/residential/2025-06-01"
+question = "do receptacles in a bathroom need ground-fault protection"
+expect = ["E3902.1"]
+note = "Base text; electrical chapters exist here (unlike NH)."
+
+[[question]]
+id = "boston-res-sprinklers"
+snapshot = "MA-BOSTON/residential/2025-06-01"
+question = "are fire sprinklers mandatory in a newly built one- or two-family house"
+expect = ["R313.2"]
+note = "Base text, requires sprinklers (contrast with NH amendment)."
+
+[[question]]
+id = "boston-res-dryer-duct-length"
+snapshot = "MA-BOSTON/residential/2025-06-01"
+question = "maximum length of the exhaust pipe for a clothes dryer"
+expect = ["M1502.4.6.1", "M1502.4.6"]
+note = "Base text."
+
+[[question]]
+id = "boston-res-smoke-alarms"
+snapshot = "MA-BOSTON/residential/2025-06-01"
+question = "where must smoke alarms be mounted in a home"
+expect = ["R314.3"]
+note = "Base text."
+
+[[question]]
+id = "boston-res-garage-wall-board"
+snapshot = "MA-BOSTON/residential/2025-06-01"
+question = "what drywall is needed between the garage and the living space"
+expect = ["R302.6", "Table R302.6"]
+note = "Base text; Boston uses the unamended 1/2 inch board (Bedford differs)."
+
+# ---------- VT-MONTPELIER/building/2026-12-10: Montpelier building (IBC, unamended) ----------
+
+[[question]]
+id = "montpelier-bld-frost"
+snapshot = "VT-MONTPELIER/building/2026-12-10"
+question = "how deep must a building foundation go to avoid frost heave"
+expect = ["1809.5"]
+note = "Base text."
+
+[[question]]
+id = "montpelier-bld-stair-width"
+snapshot = "VT-MONTPELIER/building/2026-12-10"
+question = "narrowest an exit stair is allowed to be"
+expect = ["1011.2"]
+note = "Base text."
+
+[[question]]
+id = "montpelier-bld-travel-distance"
+snapshot = "VT-MONTPELIER/building/2026-12-10"
+question = "longest distance from a room to an exit door in a shop"
+expect = ["1017.2", "Table 1017.2"]
+note = "Base text."
+
+[[question]]
+id = "montpelier-bld-co-detection"
+snapshot = "VT-MONTPELIER/building/2026-12-10"
+question = "is carbon monoxide detection required in a new building"
+expect = ["915.1"]
+note = "Base text."
+
+[[question]]
+id = "montpelier-bld-extinguishers"
+snapshot = "VT-MONTPELIER/building/2026-12-10"
+question = "which occupancies need portable fire extinguishers"
+expect = ["906.1"]
+note = "Base text."

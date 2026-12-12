@@ -1,0 +1,99 @@
+# ICC model codes. The project stores where to get each one, never the document
+# itself (docs/licensing.md). Buy or download your own copy under ICC's terms;
+# `just sources` shows where to save it.
+#
+# These are deliberately the 2021 editions, even where a jurisdiction has
+# adopted a newer one (e.g. NH, 2024). See README, Editions.
+#
+# Schema (every file in sources/documents/):
+#   id, code, kind, title, edition, publisher, licence   what the document is
+#   page     where a person finds it (the publisher's page)
+#   get      direct    `just fetch` can download every file from its url
+#            manual    the publisher blocks automated downloads: download it
+#                      yourself, then `just sources --adopt ~/Downloads`
+#            purchase  bought from the publisher under its terms
+#   dir      folder under downloads/: <state>/state/<name>, <state>/<town>/<name>,
+#            or icc/
+#   status   what uses it ("loaded: ..." or "not loaded: ...")
+#   optional true: listed for completeness, never reported as missing
+#   chapter, definitions, reader, tables   ordinances only: the chapter to parse
+#            and the section holding defined terms (eCode360), the reader
+#            ("ecode", the default, or "montpelier-udr"), and attachment files
+#            read as one table section each
+#   [[source.file]]  one per file: name (ours, no spaces), url (direct link, if
+#            stable), original (the publisher's file name, used by --adopt),
+#            role (optional note), get (overrides the source's get for this
+#            file, e.g. eCode360 attachments are direct but the ordinance is not)
+#
+# Datasets the loaders download themselves (census, FEMA, zoning maps) are
+# configured elsewhere and land in downloads/_datasets/; `just sources` lists
+# them too.
+
+[[source]]
+id        = "IBC-2021"
+code      = "IBC"
+kind      = "code"
+title     = "2021 International Building Code"
+edition   = "2021"
+publisher = "International Code Council"
+page      = "https://codes.iccsafe.org/codes/i-codes/2021-icodes"
+get       = "purchase"
+dir       = "icc"
+licence   = "Copyright ICC. Not redistributed; user downloads their own copy."
+status    = "loaded: base of every building-code snapshot"
+
+[[source.file]]
+name = "2021_International_Building_Code.pdf"
+
+[[source]]
+id        = "IRC-2021"
+code      = "IRC"
+kind      = "code"
+title     = "2021 International Residential Code"
+edition   = "2021"
+publisher = "International Code Council"
+page      = "https://codes.iccsafe.org/codes/i-codes/2021-icodes"
+get       = "purchase"
+dir       = "icc"
+licence   = "Copyright ICC. Not redistributed; user downloads their own copy."
+status    = "loaded: base of every residential-code snapshot"
+
+[[source.file]]
+name = "2021_International_Residential_Code.pdf"
+
+# 2024 editions: adopted in New Hampshire (RSA 155-A:1 IV). Listed so the registry
+# can name them; not loaded (see README, Editions).
+
+[[source]]
+id        = "IBC-2024"
+code      = "IBC"
+kind      = "code"
+title     = "2024 International Building Code"
+edition   = "2024"
+publisher = "International Code Council"
+page      = "https://codes.iccsafe.org"
+get       = "purchase"
+dir       = "icc"
+licence   = "Copyright ICC. Not redistributed; user downloads their own copy."
+status    = "not loaded: the corpus uses the 2021 editions"
+optional  = true
+
+[[source.file]]
+name = "2024_International_Building_Code.pdf"
+
+[[source]]
+id        = "IRC-2024"
+code      = "IRC"
+kind      = "code"
+title     = "2024 International Residential Code"
+edition   = "2024"
+publisher = "International Code Council"
+page      = "https://codes.iccsafe.org"
+get       = "purchase"
+dir       = "icc"
+licence   = "Copyright ICC. Not redistributed; user downloads their own copy."
+status    = "not loaded: the corpus uses the 2021 editions"
+optional  = true
+
+[[source.file]]
+name = "2024_International_Residential_Code.pdf"

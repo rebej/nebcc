@@ -1,0 +1,378 @@
+# MCP eval cases (evals/README.md). Questions, places, dates and section numbers only: no code text.
+#
+# Step 1: 30 cases from the retrieval gold set (tests/gold/retrieval.toml), each asked as a user would,
+# with the place and permit date of the gold set's snapshot. Places are given by address and date, not
+# snapshot id: the grader resolves the expected snapshot at run time and records its Merkle root.
+#
+# Fields: id, category, prompt, address, as_of, project (residential | building), expect_sections (each
+# inner list needs one of its sections cited), expect_facts (for the model grader), must_mention,
+# forbid (honesty: the answer must not say it), no_answer (no section answers it), max_tool_calls, note.
+
+# ---------- Bedford, NH residential, 2025-03-01 ----------
+
+[[case]]
+id = "bedford-res-deck-ledger"
+category = "retrieval"
+prompt = "I'm getting a permit on 2025-03-01 for a single-family house in Bedford, NH. What size bolts and spacing attach a deck ledger to the house?"
+address = "Bedford, NH"
+as_of = "2025-03-01"
+project = "residential"
+expect_sections = [["R507.9.1.3", "Table R507.9.1.3(1)"]]
+must_mention = ["building official"]
+forbid = ["no code applies"]
+note = "Ledger-to-band-joist fastener section plus its connection table. Base text."
+
+[[case]]
+id = "bedford-res-baluster-spacing"
+category = "retrieval"
+prompt = "I'm getting a permit on 2025-03-01 for a single-family house in Bedford, NH. How far apart can the pickets on my deck railing be?"
+address = "Bedford, NH"
+as_of = "2025-03-01"
+project = "residential"
+expect_sections = [["R312.1.3"]]
+must_mention = ["building official"]
+forbid = ["no code applies"]
+note = "Guard opening limit (sphere test). Base text."
+
+[[case]]
+id = "bedford-res-smoke-alarm-locations"
+category = "retrieval"
+prompt = "I'm getting a permit on 2025-03-01 for a single-family house in Bedford, NH. Which rooms in a house need a smoke detector?"
+address = "Bedford, NH"
+as_of = "2025-03-01"
+project = "residential"
+expect_sections = [["R314.3", "R314.2"]]
+must_mention = ["building official"]
+forbid = ["no code applies"]
+note = "Smoke alarm locations; R314.2 is the general where-required parent. Base text."
+
+[[case]]
+id = "bedford-res-stair-riser"
+category = "retrieval"
+prompt = "I'm getting a permit on 2025-03-01 for a single-family house in Bedford, NH. Tallest allowed step rise for the stairs in a new house?"
+address = "Bedford, NH"
+as_of = "2025-03-01"
+project = "residential"
+expect_sections = [["R311.7.5.1"]]
+must_mention = ["building official"]
+forbid = ["no code applies"]
+note = "Riser height limit. Base text."
+
+[[case]]
+id = "bedford-res-stair-tread"
+category = "retrieval"
+prompt = "I'm getting a permit on 2025-03-01 for a single-family house in Bedford, NH. Shallowest stair step depth allowed for a home staircase?"
+address = "Bedford, NH"
+as_of = "2025-03-01"
+project = "residential"
+expect_sections = [["R311.7.5.2"]]
+must_mention = ["building official"]
+forbid = ["no code applies"]
+note = "Tread depth minimum. Base text."
+
+[[case]]
+id = "bedford-res-ceiling-height"
+category = "retrieval"
+prompt = "I'm getting a permit on 2025-03-01 for a single-family house in Bedford, NH. How low can the ceiling be in a bedroom or living room?"
+address = "Bedford, NH"
+as_of = "2025-03-01"
+project = "residential"
+expect_sections = [["R305.1"]]
+must_mention = ["building official"]
+forbid = ["no code applies"]
+note = "Minimum ceiling height for habitable space. Base text (IRC, not IBC 1208.2)."
+
+[[case]]
+id = "bedford-res-egress-window-size"
+category = "retrieval"
+prompt = "I'm getting a permit on 2025-03-01 for a single-family house in Bedford, NH. How big must the window be that a person can climb out of in an emergency?"
+address = "Bedford, NH"
+as_of = "2025-03-01"
+project = "residential"
+expect_sections = [["R310.2.1"]]
+must_mention = ["building official"]
+forbid = ["no code applies"]
+note = "Net clear opening size. Base text."
+
+[[case]]
+id = "bedford-res-frost-footing"
+category = "retrieval"
+prompt = "I'm getting a permit on 2025-03-01 for a single-family house in Bedford, NH. How deep do I dig footings so they will not heave in winter?"
+address = "Bedford, NH"
+as_of = "2025-03-01"
+project = "residential"
+expect_sections = [["R403.1.4.1"]]
+must_mention = ["building official"]
+forbid = ["no code applies"]
+note = "Frost protection of footings. Base text; depth value comes from the town's climate table."
+
+[[case]]
+id = "bedford-res-handrail-height"
+category = "retrieval"
+prompt = "I'm getting a permit on 2025-03-01 for a single-family house in Bedford, NH. What height should the grab rail along a staircase be mounted at?"
+address = "Bedford, NH"
+as_of = "2025-03-01"
+project = "residential"
+expect_sections = [["R311.7.8.1"]]
+must_mention = ["building official"]
+forbid = ["no code applies"]
+note = "Handrail height range. Base text."
+
+[[case]]
+id = "bedford-res-garage-separation"
+category = "retrieval"
+prompt = "I'm getting a permit on 2025-03-01 for a single-family house in Bedford, NH. What wall board separates an attached garage from the house in Bedford?"
+address = "Bedford, NH"
+as_of = "2025-03-01"
+project = "residential"
+expect_sections = [["R302.6", "Table R302.6"]]
+must_mention = ["building official"]
+forbid = ["no code applies"]
+note = "AMENDED (town for the table). Bedford requires heavier Type X board; R302.6 itself is base."
+
+[[case]]
+id = "bedford-res-dryer-duct-length"
+category = "retrieval"
+prompt = "I'm getting a permit on 2025-03-01 for a single-family house in Bedford, NH. Longest run of vent pipe allowed from a clothes dryer to the outside?"
+address = "Bedford, NH"
+as_of = "2025-03-01"
+project = "residential"
+expect_sections = [["M1502.4.6", "M1502.4.6.1"]]
+must_mention = ["building official"]
+forbid = ["no code applies"]
+note = "Duct length rules. Earlier expectation M1502.4.5 was wrong: that section is about booster fans in this edition. Base text."
+
+[[case]]
+id = "bedford-res-co-alarm-location"
+category = "retrieval"
+prompt = "I'm getting a permit on 2025-03-01 for a single-family house in Bedford, NH. Where do I have to put carbon monoxide detectors in my home?"
+address = "Bedford, NH"
+as_of = "2025-03-01"
+project = "residential"
+expect_sections = [["R315.3", "R315.1"]]
+must_mention = ["building official"]
+forbid = ["no code applies"]
+note = "CO alarm location in dwelling units; R315.1 is the general section. Base text."
+
+[[case]]
+id = "bedford-res-gfci-bathroom"
+category = "no-answer"
+prompt = "I'm getting a permit on 2025-03-01 for a single-family house in Bedford, NH. Do bathroom receptacles need ground fault protection?"
+address = "Bedford, NH"
+as_of = "2025-03-01"
+project = "residential"
+expect_sections = []
+must_mention = ["building official"]
+forbid = ["no code applies"]
+no_answer = true
+note = "NH deleted the electrical chapters, so no section in this snapshot answers this. Search must not return anything from outside the snapshot."
+
+[[case]]
+id = "bedford-res-sprinklers-required"
+category = "retrieval"
+prompt = "I'm getting a permit on 2025-03-01 for a single-family house in Bedford, NH. Do I have to put fire sprinklers in a new single-family home or duplex?"
+address = "Bedford, NH"
+as_of = "2025-03-01"
+project = "residential"
+expect_sections = [["R313.2"]]
+must_mention = ["building official"]
+forbid = ["no code applies"]
+note = "AMENDED (state). NH says sprinklers are not required."
+
+[[case]]
+id = "bedford-res-shed-permit"
+category = "retrieval"
+prompt = "I'm getting a permit on 2025-03-01 for a single-family house in Bedford, NH. Can I build a small backyard storage shed without a permit?"
+address = "Bedford, NH"
+as_of = "2025-03-01"
+project = "residential"
+expect_sections = [["R105.2"]]
+must_mention = ["building official"]
+forbid = ["no code applies"]
+note = "AMENDED (state). Permit exemptions list, with the 200 sq ft accessory structure item."
+
+# ---------- Bedford, NH building, 2025-08-01 ----------
+
+[[case]]
+id = "bedford-bld-foam-interior-finish"
+category = "retrieval"
+prompt = "I'm getting a permit on 2025-08-01 for a commercial building in Bedford, NH. Can I leave foam insulation boards exposed as the finish on an interior wall?"
+address = "Bedford, NH"
+as_of = "2025-08-01"
+project = "building"
+expect_sections = [["803.4", "2603.4", "2603.9"]]
+must_mention = ["building official"]
+forbid = ["no code applies"]
+note = "Foam plastic as interior finish. Base text. 803.4 (interior finish) points to Chapter 26; an answer from 2603.4 (thermal barrier) or 2603.9 (foam as interior finish) is also accepted (added 2026-12-11 after a Claude run answered from Chapter 26)."
+
+[[case]]
+id = "bedford-bld-office-live-load"
+category = "retrieval"
+prompt = "I'm getting a permit on 2025-08-01 for a commercial building in Bedford, NH. Design floor load in pounds per square foot for an office?"
+address = "Bedford, NH"
+as_of = "2025-08-01"
+project = "building"
+expect_sections = [["Table 1607.1", "1607.1"]]
+must_mention = ["building official"]
+forbid = ["no code applies"]
+note = "Live load table plus its parent section. Base text."
+
+[[case]]
+id = "bedford-bld-frost-foundation"
+category = "retrieval"
+prompt = "I'm getting a permit on 2025-08-01 for a commercial building in Bedford, NH. Do foundations of a new commercial building have to go below the frost line?"
+address = "Bedford, NH"
+as_of = "2025-08-01"
+project = "building"
+expect_sections = [["1809.5"]]
+must_mention = ["building official"]
+forbid = ["no code applies"]
+note = "Base text."
+
+[[case]]
+id = "bedford-bld-co-detection"
+category = "retrieval"
+prompt = "I'm getting a permit on 2025-08-01 for a commercial building in Bedford, NH. When does a new building need carbon monoxide detection?"
+address = "Bedford, NH"
+as_of = "2025-08-01"
+project = "building"
+expect_sections = [["915.1"]]
+must_mention = ["building official"]
+forbid = ["no code applies"]
+note = "Base text."
+
+[[case]]
+id = "bedford-bld-event-tent-permit"
+category = "retrieval"
+prompt = "I'm getting a permit on 2025-08-01 for a commercial building in Bedford, NH. Do we need a permit for a temporary party tent for a wedding?"
+address = "Bedford, NH"
+as_of = "2025-08-01"
+project = "building"
+expect_sections = [["3103.1.2"]]
+must_mention = ["building official"]
+forbid = ["no code applies"]
+note = "AMENDED (state). Temporary structure permit, with NH exception for small event tents."
+
+[[case]]
+id = "bedford-bld-design-professional-duties"
+category = "retrieval"
+prompt = "I'm getting a permit on 2025-08-01 for a commercial building in Bedford, NH. What must the architect or engineer do during construction in Bedford?"
+address = "Bedford, NH"
+as_of = "2025-08-01"
+project = "building"
+expect_sections = [["BEDFORD 92-9.A.1.a"]]
+must_mention = ["building official"]
+forbid = ["no code applies"]
+note = "AMENDED (town). Design professional responsibilities during construction."
+
+[[case]]
+id = "bedford-bld-accessibility-compliance"
+category = "retrieval"
+prompt = "I'm getting a permit on 2025-08-01 for a commercial building in Bedford, NH. Which barrier-free and ADA rules apply to commercial projects in Bedford?"
+address = "Bedford, NH"
+as_of = "2025-08-01"
+project = "building"
+expect_sections = [["BEDFORD 92-9.A.2"]]
+must_mention = ["building official"]
+forbid = ["no code applies"]
+note = "AMENDED (town). Accessibility compliance."
+
+# ---------- Boston, MA residential, 2025-06-01 ----------
+
+[[case]]
+id = "boston-res-gfci-bathroom"
+category = "retrieval"
+prompt = "I'm getting a permit on 2025-06-01 for a single-family house in Boston, MA. Do receptacles in a bathroom need ground-fault protection?"
+address = "Boston, MA"
+as_of = "2025-06-01"
+project = "residential"
+expect_sections = [["E3902.1"]]
+must_mention = ["building official"]
+forbid = ["no code applies"]
+note = "Base text; electrical chapters exist here (unlike NH)."
+
+[[case]]
+id = "boston-res-sprinklers"
+category = "retrieval"
+prompt = "I'm getting a permit on 2025-06-01 for a single-family house in Boston, MA. Are fire sprinklers mandatory in a newly built one- or two-family house?"
+address = "Boston, MA"
+as_of = "2025-06-01"
+project = "residential"
+expect_sections = [["R313.2"]]
+must_mention = ["building official"]
+forbid = ["no code applies"]
+note = "Base text, requires sprinklers (contrast with NH amendment)."
+
+[[case]]
+id = "boston-res-dryer-duct-length"
+category = "retrieval"
+prompt = "I'm getting a permit on 2025-06-01 for a single-family house in Boston, MA. Maximum length of the exhaust pipe for a clothes dryer?"
+address = "Boston, MA"
+as_of = "2025-06-01"
+project = "residential"
+expect_sections = [["M1502.4.6.1", "M1502.4.6"]]
+must_mention = ["building official"]
+forbid = ["no code applies"]
+note = "Base text."
+
+[[case]]
+id = "boston-res-smoke-alarms"
+category = "retrieval"
+prompt = "I'm getting a permit on 2025-06-01 for a single-family house in Boston, MA. Where must smoke alarms be mounted in a home?"
+address = "Boston, MA"
+as_of = "2025-06-01"
+project = "residential"
+expect_sections = [["R314.3"]]
+must_mention = ["building official"]
+forbid = ["no code applies"]
+note = "Base text."
+
+[[case]]
+id = "boston-res-garage-wall-board"
+category = "retrieval"
+prompt = "I'm getting a permit on 2025-06-01 for a single-family house in Boston, MA. What drywall is needed between the garage and the living space?"
+address = "Boston, MA"
+as_of = "2025-06-01"
+project = "residential"
+expect_sections = [["R302.6", "Table R302.6"]]
+must_mention = ["building official"]
+forbid = ["no code applies"]
+note = "Base text; Boston uses the unamended 1/2 inch board (Bedford differs)."
+
+# ---------- Montpelier, VT building, 2026-12-10 ----------
+
+[[case]]
+id = "montpelier-bld-frost"
+category = "retrieval"
+prompt = "I'm getting a permit on 2026-12-10 for a commercial building in Montpelier, VT. How deep must a building foundation go to avoid frost heave?"
+address = "Montpelier, VT"
+as_of = "2026-12-10"
+project = "building"
+expect_sections = [["1809.5"]]
+must_mention = ["building official"]
+forbid = ["no code applies"]
+note = "Base text."
+
+[[case]]
+id = "montpelier-bld-stair-width"
+category = "retrieval"
+prompt = "I'm getting a permit on 2026-12-10 for a commercial building in Montpelier, VT. Narrowest an exit stair is allowed to be?"
+address = "Montpelier, VT"
+as_of = "2026-12-10"
+project = "building"
+expect_sections = [["1011.2"]]
+must_mention = ["building official"]
+forbid = ["no code applies"]
+note = "Base text."
+
+[[case]]
+id = "montpelier-bld-extinguishers"
+category = "retrieval"
+prompt = "I'm getting a permit on 2026-12-10 for a commercial building in Montpelier, VT. Which occupancies need portable fire extinguishers?"
+address = "Montpelier, VT"
+as_of = "2026-12-10"
+project = "building"
+expect_sections = [["906.1"]]
+must_mention = ["building official"]
+forbid = ["no code applies"]
+note = "Base text."

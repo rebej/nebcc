@@ -1,0 +1,16 @@
+# Licensed source documents and anything derived from them (docs/licensing.md)
+/downloads/
+/data/
+*.pdf
+
+# Local tooling
+.venv/
+.cache/
+__pycache__/
+.pytest_cache/
+test_document.txt
+
+# Local scratch, not part of the project
+/*.jsonl
+/test_file.md
+/memory/

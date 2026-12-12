@@ -1,0 +1,249 @@
+# Automated checks for accepted IRC-2021 controls. Format: checks/rules.py.
+# Each rule picks a control by section and words of its statement, and is written
+# in our own words and numbers: no code text is copied here.
+#
+# Fact names used (a project file supplies them under [facts]):
+#   pv.*          rooftop photovoltaic array
+#   stair.*       interior stairway
+#   basement.*    basement sleeping rooms and their emergency escape openings
+#   plumbing.*    vents through the roof and the building sewer
+#   roof.*, foundation.*
+#   deck.*        a deck: footings, beams, joists, ledger, guards; site.frost_depth_in from the town
+#   str.*         short-term rental use of a one- or two-family dwelling (Massachusetts rules)
+#   alarms.*      smoke, heat and carbon monoxide alarms
+
+# --- R324.6 rooftop PV: access pathways and ridge setbacks --------------------
+
+[[rule]]
+section = "R324.6.1"
+about = "two pathways"
+title = "PV: two roof access pathways, 36 in wide"
+when = "pv.present"
+check = "pv.pathway_count >= 2 and pv.pathway_min_width_in >= 36"
+[[rule.waiver]]
+section = "R324.6.1"
+when = "pv.roof_coverage_pct <= 50 and pv.common_horizontal_ridge"
+
+[[rule]]
+section = "R324.6.1"
+about = "street or driveway side"
+title = "PV: one pathway on the street or driveway side"
+when = "pv.present"
+check = "pv.pathway_on_street_side"
+[[rule.waiver]]
+section = "R324.6.1"
+when = "pv.roof_coverage_pct <= 50 and pv.common_horizontal_ridge"
+
+[[rule]]
+section = "R324.6.1"
+about = "each roof plane"
+title = "PV: a pathway on every roof plane with an array"
+when = "pv.present"
+check = "pv.array_planes_without_pathway == 0"
+[[rule.waiver]]
+section = "R324.6.1"
+when = "pv.roof_coverage_pct <= 50 and pv.common_horizontal_ridge"
+
+[[rule]]
+section = "R324.6.2"
+about = "not more than 50 percent"
+title = "PV: 18 in ridge setback, arrays up to half the roof"
+when = "pv.present and pv.roof_coverage_pct <= 50"
+check = "pv.ridge_setback_in >= 18"
+
+[[rule]]
+section = "R324.6.2"
+about = "occupying more than 50 percent"
+title = "PV: 36 in ridge setback, arrays over half the roof"
+when = "pv.present and pv.roof_coverage_pct > 50"
+check = "pv.ridge_setback_in >= 36"
+
+# --- R303.7 interior stairway lighting -----------------------------------------
+
+[[rule]]
+section = "R303.7"
+about = "1 footcandle"
+title = "Stair lighting: 1 footcandle at treads and landings"
+when = "stair.interior"
+check = "stair.light_footcandles >= 1"
+
+[[rule]]
+section = "R303.7"
+about = "six or more risers"
+title = "Stair lighting: wall switch at each floor level, 6+ risers"
+when = "stair.interior and stair.risers >= 6"
+check = "stair.wall_switch_each_level"
+[[rule.waiver]]
+section = "R303.7"
+when = "stair.automatic_lighting_control"
+
+[[rule]]
+section = "R303.7"
+about = "top and bottom"
+title = "Stair lighting: control reachable at top and bottom"
+when = "stair.interior"
+check = "stair.control_at_top_and_bottom"
+
+# --- R310.1 emergency escape and rescue openings ---------------------------------
+
+[[rule]]
+section = "R310.1"
+about = "basements contain sleeping rooms"
+title = "Basement bedrooms: an escape opening in each"
+when = "basement.sleeping_rooms > 0"
+check = "basement.sleeping_rooms_with_escape_opening >= basement.sleeping_rooms"
+[[rule.waiver]]
+section = "R310.1"
+when = """building.sprinklered_p2904 and (basement.means_of_egress >= 2
+          or (basement.means_of_egress >= 1 and basement.escape_openings >= 1))"""
+
+[[rule]]
+section = "R310.1"
+about = "public way"
+title = "Escape openings lead to a public way or a 36 in yard"
+when = "basement.escape_openings > 0"
+check = "basement.escape_opens_to_public_way or basement.escape_yard_width_in >= 36"
+
+# --- Plumbing: P3103.1.1 roof vents, P2603.5.1 building sewer (NH amendment) ------
+
+[[rule]]
+section = "P3103.1.1"
+about = "18 inches above the roof"
+title = "Roof vents: 18 in above the roof and 6 in above expected snow"
+when = "plumbing.roof_vents > 0"
+check = "plumbing.vent_height_above_roof_in >= max(18, roof.expected_snow_depth_in + 6)"
+
+[[rule]]
+section = "P2603.5.1"
+about = "public sewers"
+title = "Building sewer to a public sewer: 48 in deep or insulated"
+when = "plumbing.sewer == 'public'"
+check = "plumbing.sewer_depth_in >= 48 or plumbing.sewer_insulated_equivalent"
+
+# --- Table R301.2 design values (town-specific: the value is in `about`, so a ------
+# --- town with a different value leaves the rule stale instead of wrong) ----------
+
+[[rule]]
+section = "Table R301.2"
+about = "frost line depth is 48"
+title = "Footings below the 48 in frost line"
+when = "foundation.new_footings"
+check = "foundation.footing_depth_in >= 48"
+
+[[rule]]
+section = "Table R301.2"
+about = "ground snow load is 70"
+title = "Roof designed for the 70 psf ground snow load"
+when = "roof.new_or_altered_structure"
+check = "roof.design_ground_snow_load_psf >= 70"
+
+# --- R507 decks -------------------------------------------------------------------
+
+[[rule]]
+section = "R507.3.2"
+about = "12 inches below"
+title = "Deck footings at least 12 in below undisturbed ground"
+when = "deck.present and deck.new_footings"
+check = "deck.footing_depth_in >= 12"
+
+[[rule]]
+section = "R507.3.3"
+about = "frost-protected structure"
+title = "Attached deck: footings protected from frost (frost line from Table R301.2)"
+when = "deck.present and deck.attached and deck.new_footings"
+check = "deck.footing_depth_in >= site.frost_depth_in or deck.footings_on_rock or deck.other_approved_frost_protection"
+
+[[rule]]
+section = "R507.5"
+about = "one-fourth"
+title = "Beam cantilever no more than 1/4 of the beam span"
+when = "deck.present"
+check = "deck.beam_cantilever_in <= deck.beam_span_in / 4"
+
+[[rule]]
+section = "R507.5.1"
+about = "1-1/2 inches on wood"
+title = "Beam ends: 1-1/2 in bearing on wood or metal, 3 in on concrete or masonry"
+when = "deck.present"
+check = "deck.beam_bearing_in >= 1.5 and (deck.beam_bearing_in >= 3 or not deck.beam_bears_on_concrete)"
+
+[[rule]]
+section = "R507.6.1"
+about = "1-1/2 inches on wood"
+title = "Joist ends: 1-1/2 in bearing on wood or metal, 3 in on concrete or masonry"
+when = "deck.present"
+check = "deck.joist_bearing_in >= 1.5"
+
+[[rule]]
+section = "R507.8"
+about = "toenails"
+title = "Deck-to-wall attachment does not rely on toenails or nails in withdrawal"
+when = "deck.present and deck.attached"
+check = "not deck.attached_with_toenails_or_nails_in_withdrawal"
+
+[[rule]]
+section = "R507.9.1.1"
+about = "nominal 2x8"
+title = "Ledger at least a nominal 2x8"
+when = "deck.present and deck.attached"
+check = "deck.ledger_nominal_depth_in >= 8"
+
+[[rule]]
+section = "R507.9.1.1"
+about = "veneer"
+title = "Ledger not supported on stone or masonry veneer"
+when = "deck.present and deck.attached"
+check = "not deck.ledger_on_veneer"
+
+[[rule]]
+section = "R507.9.1.3"
+about = "hot-dipped galvanized"
+title = "Ledger fasteners hot-dipped galvanized or stainless steel"
+when = "deck.present and deck.attached"
+check = "deck.ledger_fasteners_galvanized_or_stainless"
+
+[[rule]]
+section = "R507.2.4"
+about = "0.019 inch"
+title = "Ledger flashing: corrosion-resistant metal at least 0.019 in, or approved nonmetallic"
+when = "deck.present and deck.attached"
+check = "deck.flashing_metal_thickness_in >= 0.019 or deck.flashing_approved_nonmetallic"
+
+[[rule]]
+section = "R507.10.1.1"
+about = "end grain"
+title = "Guard connections do not rely only on end-grain fastener withdrawal"
+when = "deck.present and deck.guards"
+check = "not deck.guard_relies_on_end_grain_withdrawal"
+
+
+# --- Massachusetts (780 CMR 51.00): short-term rentals and alarms ----------------
+# These link only where the Massachusetts text is in force; elsewhere no control says these words.
+
+[[rule]]
+section = "R313.2"
+about = "NFPA 13D"
+title = "Short-term rental: owner-occupied dwelling used as a lodging house needs an NFPA 13D sprinkler system"
+when = "str.present and str.owner_occupied and (str.newly_constructed or str.began_on_or_after_2017_10_17)"
+check = "str.sprinkler_nfpa_13d"
+
+[[rule]]
+section = "R111.5.2"
+about = "placard"
+title = "Short-term rental: an approved egress placard on every floor with guest rooms"
+when = "str.present"
+check = "str.floors_with_guest_rooms_without_placard == 0"
+
+[[rule]]
+section = "R314.9"
+about = "common basement"
+title = "Two-family with a common basement: a separate interconnected smoke detector system there"
+when = "alarms.common_basement"
+check = "alarms.basement_separate_interconnected_system"
+
+[[rule]]
+section = "R315.1.1"
+about = "UL 2075"
+title = "Carbon monoxide alarms listed to both UL 2034 and UL 2075"
+when = "alarms.co_alarms_present"
+check = "alarms.co_listed_ul2034 and alarms.co_listed_ul2075"

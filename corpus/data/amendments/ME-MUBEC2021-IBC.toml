@@ -1,0 +1,11 @@
+# Maine amendments to the 2021 IBC: 16-642 CMR Chapter 3, Maine Uniform Building and
+# Energy Code (sources/documents/me.toml: ME-MUBEC-2021; corpus/amend/readers/me_mubec.py).
+# Built locally from your downloaded copy and never committed (docs/licensing.md).
+
+[set]
+adoption  = "ME-MUBEC2021-IBC"
+generator = "me-mubec"
+source    = "ME-MUBEC-2021"
+file      = "ch3-ibc.pdf"
+code      = "IBC"
+label     = "16-642 CMR ch. 3"

@@ -1,0 +1,28 @@
+# Public geographic and population datasets for the registry.
+# `just registry-load` downloads any that are missing into downloads/_datasets/census/,
+# adds them to the content store and records url, retrieval date and licence.
+
+[[dataset]]
+id       = "tiger-cousub-2025"
+kind     = "cousub"
+title    = "Census TIGER/Line 2025 county subdivisions (towns), one file per state"
+url      = "https://www2.census.gov/geo/tiger/TIGER2025/COUSUB/tl_2025_{statefp}_cousub.zip"
+filename = "tl_2025_{statefp}_cousub.zip"
+licence  = "Public domain, U.S. Census Bureau"
+
+[[dataset]]
+id       = "zcta-cousub-2020"
+kind     = "zcta"
+title    = "Census 2020 ZCTA to county subdivision relationship file"
+url      = "https://www2.census.gov/geo/docs/maps-data/data/rel2020/zcta520/tab20_zcta520_cousub20_natl.txt"
+filename = "tab20_zcta520_cousub20_natl.txt"
+licence  = "Public domain, U.S. Census Bureau"
+
+[[dataset]]
+id       = "popest-sub-2025"
+kind     = "population"
+title    = "Census Vintage 2025 subcounty resident population estimates"
+url      = "https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/cities/totals/sub-est2025.csv"
+filename = "sub-est2025.csv"
+licence  = "Public domain, U.S. Census Bureau"
+year     = 2025

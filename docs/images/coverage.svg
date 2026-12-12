@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1048" height="386" viewBox="0 0 1048 386" role="img" aria-label="Every town gets a snapshot or an explicit reason">
+<rect width="1048" height="386" rx="8" fill="#202124"/>
+<rect width="1048" height="30" rx="8" fill="#3c4043"/>
+<rect y="22" width="1048" height="8" fill="#3c4043"/>
+<circle cx="18" cy="15" r="5" fill="#f28b82"/><circle cx="36" cy="15" r="5" fill="#fdd663"/><circle cx="54" cy="15" r="5" fill="#81c995"/>
+<text x="524.0" y="20" fill="#bdc1c6" text-anchor="middle" font-family="sans-serif" font-size="13">Every town gets a snapshot or an explicit reason</text>
+<g font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="14" fill="#e8eaed">
+<text x="16" y="58" fill="#81c995" xml:space="preserve">$ just coverage --date 2025-12-01</text>
+<text x="16" y="76" xml:space="preserve">coverage on 2025-12-01: 1603 towns</text>
+<text x="16" y="94" xml:space="preserve">  state code                         snapshot    no-code-applies no-adoption-record   text-unavailable              error</text>
+<text x="16" y="112" xml:space="preserve">  CT    building                          169                  0                  0                  0                  0</text>
+<text x="16" y="130" xml:space="preserve">  CT    residential                       169                  0                  0                  0                  0</text>
+<text x="16" y="148" xml:space="preserve">  MA    building                          351                  0                  0                  0                  0</text>
+<text x="16" y="166" xml:space="preserve">  MA    residential                       351                  0                  0                  0                  0</text>
+<text x="16" y="184" xml:space="preserve">  ME    building                           90                439                  0                  0                  0</text>
+<text x="16" y="202" xml:space="preserve">  ME    residential                        90                439                  0                  0                  0</text>
+<text x="16" y="220" xml:space="preserve">  NH    building                          259                  0                  0                  0                  0</text>
+<text x="16" y="238" xml:space="preserve">  NH    residential                       259                  0                  0                  0                  0</text>
+<text x="16" y="256" xml:space="preserve">  RI    building                           39                  0                  0                  0                  0</text>
+<text x="16" y="274" xml:space="preserve">  RI    residential                        39                  0                  0                  0                  0</text>
+<text x="16" y="292" xml:space="preserve">  VT    building                          256                  0                  0                  0                  0</text>
+<text x="16" y="310" xml:space="preserve">  VT    residential                         0                256                  0                  0                  0</text>
+<text x="16" y="328" xml:space="preserve">by reason</text>
+<text x="16" y="346" xml:space="preserve">  CT building x169: snapshot: IBC-2021 (CT-SBC2022-IBC)</text>
+<text x="16" y="364" xml:space="preserve">… 18 more lines</text>
+</g>
+</svg>

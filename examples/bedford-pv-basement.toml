@@ -1,0 +1,51 @@
+# A made-up project: rooftop solar, a basement bedroom and a new basement stair
+# on a house in Bedford, NH. Check it with:
+#   just check-project examples/bedford-pv-basement.toml
+name = "Solar array and basement bedroom, Bedford NH (example)"
+address = "15 Jenkins Rd, Bedford, NH"
+permit_date = "2025-03-01"
+project_type = "residential"
+
+# Building elements the work touches: applicable controls without an automated
+# check are matched on these and listed with --manual.
+elements = ["photovoltaic array", "roof pathways", "ridge setback", "interior stairway",
+            "basement", "sleeping room", "emergency escape and rescue opening",
+            "open vent pipes", "building sewer"]
+
+[facts.pv]
+present = true
+roof_coverage_pct = 42
+common_horizontal_ridge = true
+ridge_setback_in = 12
+
+[facts.stair]
+interior = true
+risers = 13
+wall_switch_each_level = false
+automatic_lighting_control = true
+control_at_top_and_bottom = true
+# light_footcandles is not measured yet
+
+[facts.basement]
+sleeping_rooms = 1
+sleeping_rooms_with_escape_opening = 0
+escape_openings = 0
+means_of_egress = 1
+
+[facts.building]
+sprinklered_p2904 = false
+
+[facts.plumbing]
+roof_vents = 2
+vent_height_above_roof_in = 30
+sewer = "public"
+sewer_depth_in = 42
+sewer_insulated_equivalent = true
+
+[facts.roof]
+expected_snow_depth_in = 20
+new_or_altered_structure = false
+
+[facts.foundation]
+new_footings = true
+footing_depth_in = 48

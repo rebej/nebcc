@@ -1,0 +1,248 @@
+# Hazard overlays. Load with `just hazards-load`.
+#
+# [flood] towns: FEMA National Flood Hazard Layer zones and FIRM panels are
+# downloaded for these towns (downloads/_datasets/fema/, public domain) and clipped to them.
+#
+# [[hazard]]: location-dependent design values, one per town and attribute,
+# each with the code or standard it is for (basis), a source and a verification
+# level (see records.toml). Attributes: ground_snow_load, wind_speed,
+# seismic_design_category, climate_zone, frost_depth, winter_design_temp,
+# weathering, termite, ice_barrier, firm_effective.
+
+[flood]
+towns = ["NH-BEDFORD", "MA-BOSTON", "VT-MONTPELIER"]
+
+# Gaps (no value found, not guessed). Researched 2026-12-11:
+# - Montpelier wind speed, weathering, termite and ice barrier: Vermont has no state residential code,
+#   so no authority fills in IRC Table R301.2(1); the Vermont Fire & Building Safety Code (2015 ed.)
+#   sets frost depth and snow load but none of these. Ask the city's building inspector.
+# - Boston winter design temperature: 780 CMR 51.00 Table R301.2(1) gives no number; it points to
+#   2016 ACCA Manual J Table 1a or 1b, which was not read.
+# - Bedford ice barrier: Bedford Town Code § 92-9 A(4)(b) lists the other design criteria but not this
+#   one, and no New Hampshire amendment found sets it. Ask the town's building department.
+
+[[hazard]]
+jurisdiction = "NH-BEDFORD"
+attribute = "ground_snow_load"
+value = "70"
+unit = "psf"
+basis = "Bedford Town Code § 92-9 A(4)(b) (IRC Table R301.2)"
+source_url = "https://www.bedfordnh.gov/DocumentCenter/View/84/Building-Ordinance-PDF"
+verification = "primary"
+notes = "Town-adopted value. State note p to NH-amended R301.2(1) says fill in from CRREL TR-02-6 Table 1 for case-study towns; Bedford row there not checked (DTIC 403)."
+
+[[hazard]]
+jurisdiction = "NH-BEDFORD"
+attribute = "wind_speed"
+value = "90"
+unit = "mph"
+basis = "Bedford Town Code § 92-9 A(4)(b); no risk category stated"
+source_url = "https://www.bedfordnh.gov/DocumentCenter/View/84/Building-Ordinance-PDF"
+verification = "primary"
+notes = "Legacy nominal 3-second-gust basic speed (ASCE 7-05 / IRC 2009 era), not a 2021 IRC ultimate speed. Ordinance PDF dated 2013."
+
+[[hazard]]
+jurisdiction = "NH-BEDFORD"
+attribute = "seismic_design_category"
+value = "C"
+basis = "Bedford Town Code § 92-9 A(4)(b) (seismic design class)"
+source_url = "https://www.bedfordnh.gov/DocumentCenter/View/84/Building-Ordinance-PDF"
+verification = "primary"
+notes = "Residential IRC. Site class not stated."
+
+[[hazard]]
+jurisdiction = "NH-BEDFORD"
+attribute = "climate_zone"
+value = "5A"
+basis = "IECC 2021 / ASHRAE 169, Hillsborough County NH"
+source_url = "https://www.osti.gov/servlets/purl/1893981"
+verification = "primary"
+notes = "DOE/PNNL-33270 county table: Cold, 5, A."
+
+[[hazard]]
+jurisdiction = "NH-BEDFORD"
+attribute = "frost_depth"
+value = "48"
+unit = "in"
+basis = "Bedford Town Code § 92-9 A(4)(b)"
+source_url = "https://www.bedfordnh.gov/DocumentCenter/View/84/Building-Ordinance-PDF"
+verification = "primary"
+
+[[hazard]]
+jurisdiction = "NH-BEDFORD"
+attribute = "winter_design_temp"
+value = "0"
+unit = "°F"
+basis = "Bedford Town Code § 92-9 A(4)(b)"
+source_url = "https://www.bedfordnh.gov/DocumentCenter/View/84/Building-Ordinance-PDF"
+verification = "primary"
+notes = "Ordinance text reads '0 degrees' with no letter; F assumed."
+
+[[hazard]]
+jurisdiction = "NH-BEDFORD"
+attribute = "weathering"
+value = "severe"
+basis = "Bedford Town Code § 92-9 A(4)(b)"
+source_url = "https://www.bedfordnh.gov/DocumentCenter/View/84/Building-Ordinance-PDF"
+verification = "primary"
+
+[[hazard]]
+jurisdiction = "NH-BEDFORD"
+attribute = "termite"
+value = "slight to moderate"
+basis = "Bedford Town Code § 92-9 A(4)(b)"
+source_url = "https://www.bedfordnh.gov/DocumentCenter/View/84/Building-Ordinance-PDF"
+verification = "primary"
+
+[[hazard]]
+jurisdiction = "NH-BEDFORD"
+attribute = "firm_effective"
+value = "2009-09-25"
+unit = "date"
+basis = "FEMA Community Status Book, CID 330083, current effective map date"
+source_url = "https://www.fema.gov/cis/NH.pdf"
+verification = "primary"
+notes = "Initial FHBM 1974-03-29; initial FIRM 1979-04-16."
+
+[[hazard]]
+jurisdiction = "MA-BOSTON"
+attribute = "ground_snow_load"
+value = "40"
+unit = "psf"
+basis = "780 CMR 51.00 10th ed. Table R301.2(2) (Boston row; flat roof 30 psf); also 780 CMR 10th ed. Table 1604.11"
+source_url = "https://www.mass.gov/doc/10th-edition-residential-chapter-3-building-planning/download"
+verification = "primary"
+notes = "Read on 2026-12-11 in the mass.gov copy of 780 CMR 51.00 Chapter 3, which is labelled unofficial. The Chapter 16 table gives the same 40 psf (search excerpt only)."
+
+[[hazard]]
+jurisdiction = "MA-BOSTON"
+attribute = "wind_speed"
+value = "120"
+unit = "mph"
+basis = "780 CMR 51.00 10th ed. Table R301.2(2), ultimate design wind speed (Boston row); 780 CMR Table 1604.11 Risk Category II"
+source_url = "https://www.mass.gov/doc/10th-edition-residential-chapter-3-building-planning/download"
+verification = "primary"
+notes = "Read on 2026-12-11 in the mass.gov copy of 780 CMR 51.00 Chapter 3, which is labelled unofficial. Chapter 16 by risk category (search excerpt via SGH topic brief): I 110, II 120, III 128, IV 133. The 9th edition was 128 (RC II)."
+
+[[hazard]]
+jurisdiction = "MA-BOSTON"
+attribute = "seismic_design_category"
+value = "B"
+basis = "780 CMR 10th ed. Table 1604.11 (Ss 0.27, S1 0.065), Risk Category II, Site Class D"
+source_url = "https://www.sgh.com/wp-content/uploads/2024/10/Topic-Brief-MSBC-10th-Edition-Changes.pdf"
+verification = "secondary"
+notes = "IBC-based; IRC-specific SDC for Boston not found."
+
+[[hazard]]
+jurisdiction = "MA-BOSTON"
+attribute = "climate_zone"
+value = "5A"
+basis = "IECC 2021 / ASHRAE 169, Suffolk County MA"
+source_url = "https://www.osti.gov/servlets/purl/1893981"
+verification = "primary"
+notes = "DOE/PNNL-33270 county table: Cold, 5, A."
+
+[[hazard]]
+jurisdiction = "MA-BOSTON"
+attribute = "frost_depth"
+value = "48"
+unit = "in"
+basis = "780 CMR 51.00 10th ed. Table R301.2(1), frost line depth, statewide"
+source_url = "https://www.mass.gov/doc/10th-edition-residential-chapter-3-building-planning/download"
+verification = "primary"
+notes = "Read on 2026-12-11 in the mass.gov copy of 780 CMR 51.00 Chapter 3, which is labelled unofficial."
+
+[[hazard]]
+jurisdiction = "MA-BOSTON"
+attribute = "weathering"
+value = "severe"
+basis = "780 CMR 51.00 10th ed. Table R301.2(1), weathering, statewide"
+source_url = "https://www.mass.gov/doc/10th-edition-residential-chapter-3-building-planning/download"
+verification = "primary"
+notes = "Read on 2026-12-11 in the mass.gov copy of 780 CMR 51.00 Chapter 3, which is labelled unofficial."
+
+[[hazard]]
+jurisdiction = "MA-BOSTON"
+attribute = "termite"
+value = "moderate to heavy"
+basis = "780 CMR 51.00 10th ed. Table R301.2(1), termite, statewide"
+source_url = "https://www.mass.gov/doc/10th-edition-residential-chapter-3-building-planning/download"
+verification = "primary"
+notes = "Read on 2026-12-11 in the mass.gov copy of 780 CMR 51.00 Chapter 3, which is labelled unofficial."
+
+[[hazard]]
+jurisdiction = "MA-BOSTON"
+attribute = "ice_barrier"
+value = "yes"
+basis = "780 CMR 51.00 10th ed. Table R301.2(1), ice barrier underlayment required, statewide"
+source_url = "https://www.mass.gov/doc/10th-edition-residential-chapter-3-building-planning/download"
+verification = "primary"
+notes = "Read on 2026-12-11 in the mass.gov copy of 780 CMR 51.00 Chapter 3, which is labelled unofficial."
+
+[[hazard]]
+jurisdiction = "MA-BOSTON"
+attribute = "firm_effective"
+value = "2024-07-03"
+unit = "date"
+basis = "FEMA Community Status Book, CID 250286C, current effective map date"
+source_url = "https://www.fema.gov/cis/MA.pdf"
+verification = "primary"
+notes = "Initial FHBM 1974-11-22; initial FIRM 1982-04-01."
+
+[[hazard]]
+jurisdiction = "VT-MONTPELIER"
+attribute = "ground_snow_load"
+value = "50"
+unit = "psf"
+basis = "VT Fire & Building Safety Code Annex VII (ground snow load map by town; 2012-era edition)"
+source_url = "https://design.medeek.com/resources/snow/DOCUMENTS/VERMONT_ANNEX7.pdf"
+verification = "secondary"
+notes = "Read by eye from a colour map (Montpelier City polygon yellow = 50 psf) in a third-party copy of a 2012-era edition of the annex, so recorded as secondary. Not confirmed against the 2025 code. Higher loads may apply at mountain sites. Confirm by hand."
+
+[[hazard]]
+jurisdiction = "VT-MONTPELIER"
+attribute = "climate_zone"
+value = "6A"
+basis = "IECC 2021 / ASHRAE 169, Washington County VT"
+source_url = "https://www.osti.gov/servlets/purl/1893981"
+verification = "primary"
+notes = "DOE/PNNL-33270 county table: Cold, 6, A."
+
+[[hazard]]
+jurisdiction = "VT-MONTPELIER"
+attribute = "firm_effective"
+value = "2013-03-19"
+unit = "date"
+basis = "FEMA Community Status Book, CID 505518, current effective map date"
+source_url = "https://www.fema.gov/cis/VT.pdf"
+verification = "primary"
+notes = "Washington County DFIRM. Early date 06/22/73 in the row is of ambiguous column."
+
+[[hazard]]
+jurisdiction = "VT-MONTPELIER"
+attribute = "frost_depth"
+value = "60"
+unit = "in"
+basis = "Vermont Fire & Building Safety Code (2015 ed.) amendment to IBC 1809.5: below the local frost line, not less than 5'-0\" below finished grade"
+source_url = "https://www.barrecity.org/client_media/files/DPS/dfs_rules_firecode2015_current.pdf"
+verification = "primary"
+notes = "A statewide minimum for buildings under the state code (public buildings), not a mapped Montpelier frost line; read in the 2015 edition as posted by Barre City. The city's building inspector page names the 2025 edition, which was not read."
+
+[[hazard]]
+jurisdiction = "VT-MONTPELIER"
+attribute = "winter_design_temp"
+value = "-11"
+unit = "°F"
+basis = "Vermont Residential Building Energy Standards 2020, Table 302.2 (winter design dry-bulb, ASHRAE 97% value), statewide"
+source_url = "https://www.efficiencyvermont.com/Media/Default/docs/trade-partners/code-support/2020-RBES-General-Design-Criteria.pdf"
+verification = "primary"
+notes = "The energy code's design temperature for load calculations; it applies statewide, with adjustments only at 1,500 ft or higher or in Caledonia, Essex and Orleans counties (Montpelier is neither). Not the 99% value the IRC table footnote names. Later RBES editions were not checked."
+
+[[hazard]]
+jurisdiction = "VT-MONTPELIER"
+attribute = "seismic_design_category"
+value = "B"
+basis = "USGS seismic design web service, ASCE 7-22, Risk Category II, Site Class D (default): SS 0.27, S1 0.066, SDS 0.22, SD1 0.092"
+source_url = "https://earthquake.usgs.gov/ws/designmaps/asce7-22.json?latitude=44.2601&longitude=-72.5754&riskCategory=II&siteClass=D&title=Montpelier"
+verification = "primary"
+notes = "Queried 2026-12-11 at the city centre. The 2021 codes reference ASCE 7-16, whose service returned 404, so this is the ASCE 7-22 value; no authority sets an SDC for Montpelier. Site class assumed D; a site report can change it. For the IRC, SDS 0.22 falls in the 0.17-0.33 band of category B."

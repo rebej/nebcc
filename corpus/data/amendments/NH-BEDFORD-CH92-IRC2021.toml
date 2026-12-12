@@ -1,0 +1,42 @@
+# Bedford, NH local amendments to the 2021 IRC (Town Code § 92-9 A(4)).
+# Bedford's own wording is quoted; ICC text is located by short phrases only
+# (docs/licensing.md). target_sha256 is the normalized hash of the 2021 IRC
+# section each operation was written against.
+
+[set]
+adoption = "NH-BEDFORD-CH92-IRC2021"
+source_url = "https://www.bedfordnh.gov/DocumentCenter/View/84/Building-Ordinance-PDF"
+
+[[op]]
+ord = 1
+operation = "append"
+target = "Table R301.2"
+target_sha256 = "99ec5a12e193149a1792532ab81aab79488548b1d85f1d90cff020c27d11bef7"
+ref = "Bedford Town Code § 92-9 A(4)(b)[1]"
+text = "Bedford, NH climatic and geographic design criteria (Town Code § 92-9): Wind speed: 90 mph; ground snow load: 70 pounds per square foot; weathering: severe; frost line depth: 48 inches; termite probability: slight to moderate; winter design temperature: 0°; flood hazard: Flood Insurance Rate Maps; seismic design class: C."
+note = "R301.2 directs the local jurisdiction to set these values in Table R301.2. The ordinance's 90 mph wind speed predates the ultimate design wind speeds used by the 2021 IRC; how the town applies it is not stated."
+
+[[op]]
+ord = 2
+operation = "substitute"
+target = "R303.7"
+target_sha256 = "aa25fab06c9ed281141e513f8e6de66cb20027116907fc5383e1b2f7769bf089"
+find = "There shall be a wall switch"
+until = "six or more risers."
+ref = "Bedford Town Code § 92-9 A(4)(b)[2]"
+text = "Where lighting outlets are installed in interior stairways, there shall be a wall switch at each floor level to control the lighting outlet where the stairway has six or more risers. The control for activation of the required interior stairway lighting shall be accessible at the top and bottom of each stairway without traversing any step of the stairway. The required control shall be illuminated in the off position. The illumination of exterior stairs shall be controlled from inside the dwelling."
+note = "The ordinance modifies 'the section controlling stairway light activation'; in the 2021 IRC that is the switch sentence of R303.7. The section's exception for remote, central or automatic control is left in place."
+
+[[op]]
+ord = 3
+operation = "substitute"
+target = "Table R302.6"
+target_sha256 = "6246bac92e3951e6fb755fa34137a7fc246207eb0f7e18e7a3d463c9ace7aa4e"
+find = "1/2-inch gypsum board"
+text = "5/8-inch Type X gypsum board"
+occurrences = 3
+ref = "Bedford Town Code § 92-9 A(4)(b)[3]"
+note = "'Modify garage separation specifications. Substitute 5/8 inches Type X gypsum board for all references to 1/2 gypsum board.' Applied to the dwelling-garage separation table only."
+
+# Not applied: § 92-9 A(4)(a) (130 °F maximum hot water, ASSE 1017) amends the
+# International Plumbing Code, which is not in the corpus.

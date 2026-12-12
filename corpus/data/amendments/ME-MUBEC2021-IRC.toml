@@ -1,0 +1,11 @@
+# Maine amendments to the 2021 IRC: 16-642 CMR Chapter 5, Maine Uniform Building and
+# Energy Code (sources/documents/me.toml: ME-MUBEC-2021; corpus/amend/readers/me_mubec.py).
+# Built locally from your downloaded copy and never committed (docs/licensing.md).
+
+[set]
+adoption  = "ME-MUBEC2021-IRC"
+generator = "me-mubec"
+source    = "ME-MUBEC-2021"
+file      = "ch5-irc.pdf"
+code      = "IRC"
+label     = "16-642 CMR ch. 5"

@@ -1,0 +1,38 @@
+# A made-up project: a new deck attached to the back of a house in Bedford, NH.
+# Check it with:
+#   just check-project examples/bedford-deck.toml
+# The deck rules (checks/rules/IRC-2021.toml, R507) link to accepted controls; until the
+# R507 controls are reviewed, try them with --proposed.
+name = "New attached deck, Bedford NH (example)"
+address = "15 Jenkins Rd, Bedford, NH"
+permit_date = "2025-03-01"
+project_type = "residential"
+
+elements = ["deck", "deck ledger", "deck footing", "deck beam", "deck joist", "deck guard", "guard"]
+
+[facts.site]
+frost_depth_in = 48          # Bedford's Table R301.2 value (town amendment)
+
+[facts.deck]
+present = true
+attached = true
+new_footings = true
+footing_depth_in = 42        # 42 in: below the 12 in minimum, above Bedford's 48 in frost line
+footings_on_rock = false
+other_approved_frost_protection = false
+beam_span_in = 96
+beam_cantilever_in = 30      # more than a quarter of the span
+beam_bearing_in = 3
+beam_bears_on_concrete = false
+joist_bearing_in = 1.5
+attached_with_toenails_or_nails_in_withdrawal = false
+ledger_nominal_depth_in = 10
+ledger_on_veneer = false
+ledger_fasteners_galvanized_or_stainless = true
+flashing_metal_thickness_in = 0.019
+flashing_approved_nonmetallic = false
+guards = true
+guard_relies_on_end_grain_withdrawal = false
+
+[facts.foundation]
+new_footings = false

@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1006" height="872" viewBox="0 0 1006 872" role="img" aria-label="Which code applies, and why">
+<rect width="1006" height="872" rx="8" fill="#202124"/>
+<rect width="1006" height="30" rx="8" fill="#3c4043"/>
+<rect y="22" width="1006" height="8" fill="#3c4043"/>
+<circle cx="18" cy="15" r="5" fill="#f28b82"/><circle cx="36" cy="15" r="5" fill="#fdd663"/><circle cx="54" cy="15" r="5" fill="#81c995"/>
+<text x="503.0" y="20" fill="#bdc1c6" text-anchor="middle" font-family="sans-serif" font-size="13">Which code applies, and why</text>
+<g font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="14" fill="#e8eaed">
+<text x="16" y="58" fill="#81c995" xml:space="preserve">$ just resolve --date 2025-03-01 &quot;15 Jenkins Rd, Bedford, NH 03110&quot;</text>
+<text x="16" y="76" xml:space="preserve">New Hampshire (state) &gt; Bedford (town)</text>
+<text x="16" y="94" xml:space="preserve">  town: Bedford town, id NH-BEDFORD, GEOID 3301104500, matched by name+zip</text>
+<text x="16" y="112" xml:space="preserve">  precedence: floor  (RSA 155-A:2; RSA 155-A:3) [primary]</text>
+<text x="16" y="130" xml:space="preserve">              https://gc.nh.gov/rsa/html/XII/155-A/155-A-3.htm</text>
+<text x="16" y="148" xml:space="preserve"></text>
+<text x="16" y="166" xml:space="preserve">codes in force on 2025-03-01:</text>
+<text x="16" y="184" xml:space="preserve">  [applies] IBC-2021  New Hampshire State Building Code</text>
+<text x="16" y="202" xml:space="preserve">      state; since 2024-07-01 until 2027-01-01</text>
+<text x="16" y="220" xml:space="preserve">      statewide code (floor model)</text>
+<text x="16" y="238" xml:space="preserve">      source [primary]: https://gc.nh.gov/bill_status/legacy/bs2016/billText.aspx?sy=2024&amp;id=23882024&amp;txtFormat=html</text>
+<text x="16" y="256" xml:space="preserve">  [applies] IECC-2018  New Hampshire State Building Code</text>
+<text x="16" y="274" xml:space="preserve">      state; since 2022-07-01</text>
+<text x="16" y="292" xml:space="preserve">      statewide code (floor model)</text>
+<text x="16" y="310" xml:space="preserve">      source [primary-snippet]: https://gc.nh.gov/rsa/html/XII/155-A/155-A-1.htm</text>
+<text x="16" y="328" xml:space="preserve">  [applies] IRC-2021  New Hampshire State Building Code</text>
+<text x="16" y="346" xml:space="preserve">      state; since 2024-07-01 until 2027-01-01</text>
+<text x="16" y="364" xml:space="preserve">      statewide code (floor model)</text>
+<text x="16" y="382" xml:space="preserve">      source [primary]: https://gc.nh.gov/bill_status/legacy/bs2016/billText.aspx?sy=2024&amp;id=23882024&amp;txtFormat=html</text>
+<text x="16" y="400" xml:space="preserve">  [applies] IBC-2021  Bedford Town Code ch. 92, § 92-9 (local amendments to the IBC)</text>
+<text x="16" y="418" xml:space="preserve">      town; since 2024-07-01 until 2027-01-01</text>
+<text x="16" y="436" xml:space="preserve">      local adoption on top of the state code</text>
+<text x="16" y="454" xml:space="preserve">      source [primary]: https://www.bedfordnh.gov/DocumentCenter/View/84/Building-Ordinance-PDF</text>
+<text x="16" y="472" xml:space="preserve">  [applies] IRC-2021  Bedford Town Code ch. 92, § 92-9 (local amendments to the IRC)</text>
+<text x="16" y="490" xml:space="preserve">      town; since 2024-07-01 until 2027-01-01</text>
+<text x="16" y="508" xml:space="preserve">      local adoption on top of the state code</text>
+<text x="16" y="526" xml:space="preserve">      source [primary]: https://www.bedfordnh.gov/DocumentCenter/View/84/Building-Ordinance-PDF</text>
+<text x="16" y="544" xml:space="preserve"></text>
+<text x="16" y="562" xml:space="preserve">* Bedford: Town Code ch. 92, § 92-9 (read in full) adopts no fixed edition: it enforces &#x27;the current</text>
+<text x="16" y="580" xml:space="preserve">  edition of the International Building Code referenced in RSA 155-A, as amended by the State</text>
+<text x="16" y="598" xml:space="preserve">  Building Code Review Board&#x27;, and the same for the IRC, IMC and IPC. § 92-9(C): updated editions</text>
+<text x="16" y="616" xml:space="preserve">  take effect in Bedford on the state&#x27;s effective date; § 92-9(D): they apply to complete permit</text>
+<text x="16" y="634" xml:space="preserve">  applications received from the next day. The town&#x27;s Codes page</text>
+<text x="16" y="652" xml:space="preserve">  (https://www.bedfordnh.gov/195/Codes, undated) still lists the 2021 editions. Local amendments in</text>
+<text x="16" y="670" xml:space="preserve">  § 92-9: IBC — added architect/engineer construction-phase duties and discipline-specific licensing</text>
+<text x="16" y="688" xml:space="preserve">  for design professionals; IBC projects must meet ABFDC-NH and ADAAG; IPC — 130 °F maximum hot</text>
+<text x="16" y="706" xml:space="preserve">  water at fixtures with an ASSE 1017 tempering device; IRC — design values wind 90 mph, ground snow</text>
+<text x="16" y="724" xml:space="preserve">  load 70 psf, weathering severe, frost depth 48 in, termite slight to moderate, winter design</text>
+<text x="16" y="742" xml:space="preserve">  temperature 0 °F, seismic category C; stairway lighting switches where a stair has six or more</text>
+<text x="16" y="760" xml:space="preserve">  risers; 5/8 in. Type X gypsum board in place of 1/2 in. for garage separation; all appendices of</text>
+<text x="16" y="778" xml:space="preserve">  the state codes adopted (more stringent rule governs on conflict); International Property</text>
+<text x="16" y="796" xml:space="preserve">  Maintenance Code adopted except for owner-occupied single dwellings. The PDF&#x27;s file metadata is</text>
+<text x="16" y="814" xml:space="preserve">  dated 2013, so later amendments may be missing; the current codified text on ecode360</text>
+<text x="16" y="832" xml:space="preserve">  (https://ecode360.com/BE2952) could not be read. [primary:</text>
+<text x="16" y="850" xml:space="preserve">  https://www.bedfordnh.gov/DocumentCenter/View/84/Building-Ordinance-PDF]</text>
+</g>
+</svg>

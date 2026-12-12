@@ -1,0 +1,321 @@
+# Everyday words -> the words the codes use (IRC / IBC 2021).
+#
+# When a question contains an everyday phrase, its code terms are added to the
+# query before search (search/glossary.py). Rules for entries:
+#   - `code` terms must occur in the indexed code text: `just search-glossary-check`
+#     lists any that do not.
+#   - Entries are general homeowner, contractor and plan-review vocabulary, not
+#     answers to particular gold-set questions.
+#   - Keep phrases specific: a word that is already a code term needs no entry.
+# Matching ignores case and a trailing "s"/"es" on the last word.
+
+# ---------- Stairs, guards and railings
+[[entry]]
+everyday = ["picket", "spindle", "railing post"]
+code = ["baluster", "guard"]
+
+[[entry]]
+everyday = ["railing", "rail"]
+code = ["guard", "handrail"]
+
+[[entry]]
+everyday = ["banister", "grab rail", "stair rail"]
+code = ["handrail"]
+
+[[entry]]
+everyday = ["staircase", "steps"]
+code = ["stairway", "stair"]
+
+[[entry]]
+everyday = ["step height", "step rise"]
+code = ["riser height"]
+
+[[entry]]
+everyday = ["step depth", "tread depth", "step run"]
+code = ["tread depth"]
+
+[[entry]]
+everyday = ["landing at the door", "door landing"]
+code = ["landing", "exterior door"]
+
+[[entry]]
+everyday = ["headroom"]
+code = ["headroom", "stairway"]
+
+# ---------- Doors, windows and egress
+[[entry]]
+everyday = ["egress window", "escape window", "bedroom window", "basement window"]
+code = ["emergency escape and rescue opening"]
+
+[[entry]]
+everyday = ["window well"]
+code = ["area well", "emergency escape and rescue opening"]
+
+[[entry]]
+everyday = ["safety glass", "tempered glass"]
+code = ["safety glazing", "hazardous location"]
+
+[[entry]]
+everyday = ["window fall", "window height off the floor"]
+code = ["window sill", "window opening control device"]
+
+[[entry]]
+everyday = ["way out", "exit route", "escape route"]
+code = ["means of egress", "exit access"]
+
+[[entry]]
+everyday = ["how far to an exit", "distance to an exit", "walking distance"]
+code = ["exit access travel distance"]
+
+[[entry]]
+everyday = ["panic bar", "push bar"]
+code = ["panic hardware", "fire exit hardware"]
+
+[[entry]]
+everyday = ["wheelchair access", "handicap access", "ada"]
+code = ["accessible", "accessible route"]
+
+[[entry]]
+everyday = ["accessible entrance", "wheelchair entrance", "public entrance"]
+code = ["accessible entrance", "public entrance"]
+
+# ---------- Fire safety
+[[entry]]
+everyday = ["smoke detector", "smoke alarm"]
+code = ["smoke alarm"]
+
+[[entry]]
+everyday = ["co detector", "carbon monoxide detector"]
+code = ["carbon monoxide alarm"]
+
+[[entry]]
+everyday = ["sprinklers", "fire sprinkler"]
+code = ["automatic sprinkler system"]
+
+[[entry]]
+everyday = ["firewall between units", "wall between townhouses", "party wall"]
+code = ["dwelling unit separation", "fire-resistance-rated", "townhouse"]
+
+[[entry]]
+everyday = ["garage wall", "wall between house and garage"]
+code = ["garage", "separation", "gypsum board"]
+
+[[entry]]
+everyday = ["drywall", "sheetrock", "wallboard"]
+code = ["gypsum board", "gypsum panel product"]
+
+[[entry]]
+everyday = ["underside of the floor", "under the floor joists", "bottom of floor joists"]
+code = ["floor assembly", "membrane", "underside"]
+
+[[entry]]
+everyday = ["spray foam", "foam board", "rigid foam"]
+code = ["foam plastic", "thermal barrier"]
+
+[[entry]]
+everyday = ["fire rated", "fire rating"]
+code = ["fire-resistance rating", "fire-resistance-rated"]
+
+# ---------- Structure
+[[entry]]
+everyday = ["floor load", "how much weight a floor", "weight a floor can hold"]
+code = ["live load", "uniformly distributed live load"]
+
+[[entry]]
+everyday = ["snow load on the roof", "snow weight"]
+code = ["ground snow load", "roof snow load"]
+
+[[entry]]
+everyday = ["header over a window", "header over a door", "window header"]
+code = ["header", "header span"]
+
+[[entry]]
+everyday = ["joist span", "how far can a joist span"]
+code = ["joist span", "allowable span"]
+
+[[entry]]
+everyday = ["rafter span", "roof rafters"]
+code = ["rafter span", "rafter"]
+
+[[entry]]
+everyday = ["footing depth", "how deep footings", "below the frost line"]
+code = ["frost protection", "frost line depth", "footing"]
+
+[[entry]]
+everyday = ["anchor bolts", "foundation bolts"]
+code = ["anchor bolt", "sill plate"]
+
+[[entry]]
+everyday = ["deck attached to the house", "deck ledger"]
+code = ["deck ledger", "band joist"]
+
+[[entry]]
+everyday = ["deck posts", "deck footings"]
+code = ["deck post", "footing"]
+
+[[entry]]
+everyday = ["hurricane ties", "rafter ties"]
+code = ["uplift", "rafter tie", "connection"]
+
+[[entry]]
+everyday = ["wall bracing", "shear walls"]
+code = ["braced wall panel", "braced wall line"]
+
+[[entry]]
+everyday = ["pressure treated", "treated lumber"]
+code = ["preservative-treated wood", "pressure-preservative-treated"]
+
+# ---------- Building envelope
+[[entry]]
+everyday = ["shingles", "roof shingles"]
+code = ["asphalt shingles", "roof covering"]
+
+[[entry]]
+everyday = ["ice dam", "ice and water shield"]
+code = ["ice barrier", "underlayment"]
+
+[[entry]]
+everyday = ["house wrap", "tyvek"]
+code = ["water-resistive barrier"]
+
+[[entry]]
+everyday = ["siding"]
+code = ["exterior wall covering", "wall covering"]
+
+[[entry]]
+everyday = ["attic hatch", "attic opening", "attic access door"]
+code = ["attic access"]
+
+[[entry]]
+everyday = ["crawlspace access", "crawl space hatch"]
+code = ["crawl space", "access opening"]
+
+[[entry]]
+everyday = ["attic ventilation", "roof vents", "soffit vents"]
+code = ["roof ventilation", "ventilating openings"]
+
+[[entry]]
+everyday = ["vapor barrier", "moisture barrier"]
+code = ["vapor retarder"]
+
+[[entry]]
+everyday = ["insulation", "r-value", "energy rules", "energy efficiency"]
+code = ["energy efficiency", "thermal envelope", "insulation"]
+
+# ---------- Mechanical, plumbing, gas
+[[entry]]
+everyday = ["gas piping", "gas line", "propane line"]
+code = ["fuel gas", "gas piping"]
+
+[[entry]]
+everyday = ["furnace", "boiler", "water heater"]
+code = ["appliance", "heating"]
+
+[[entry]]
+everyday = ["chimney", "flue"]
+code = ["chimney", "vent", "flue"]
+
+[[entry]]
+everyday = ["wood stove", "pellet stove"]
+code = ["solid fuel-burning appliance", "biomass"]
+
+[[entry]]
+everyday = ["bathroom fan", "exhaust fan"]
+code = ["exhaust", "mechanical ventilation"]
+
+[[entry]]
+everyday = ["kitchen hood", "range hood"]
+code = ["range hood", "kitchen exhaust"]
+
+[[entry]]
+everyday = ["dryer vent"]
+code = ["clothes dryer exhaust"]
+
+[[entry]]
+everyday = ["plumbing vent", "vent pipe", "vent stack"]
+code = ["vent terminal", "vent extension", "stack vent"]
+
+[[entry]]
+everyday = ["above the roof", "through the roof", "roof penetration"]
+code = ["vent extension", "vent terminal", "roof"]
+
+[[entry]]
+everyday = ["outdoor faucet", "outside faucet", "spigot"]
+code = ["hose bibb", "sillcock"]
+
+[[entry]]
+everyday = ["septic system", "septic tank", "leach field"]
+code = ["private sewage disposal", "septic tank"]
+
+[[entry]]
+everyday = ["sewer line", "sewer pipe"]
+code = ["building sewer"]
+
+[[entry]]
+everyday = ["water line", "water service pipe"]
+code = ["water service"]
+
+[[entry]]
+everyday = ["shutoff valve", "shut off valve"]
+code = ["shutoff valve"]
+
+[[entry]]
+everyday = ["toilet"]
+code = ["water closet"]
+
+[[entry]]
+everyday = ["sump pump", "basement drain"]
+code = ["sump", "foundation drain"]
+
+[[entry]]
+everyday = ["bathrooms required", "number of toilets", "how many bathrooms"]
+code = ["plumbing fixtures", "minimum number of required plumbing fixtures"]
+
+# ---------- Use, size, occupancy
+[[entry]]
+everyday = ["accessory apartment", "in-law apartment", "adu"]
+code = ["dwelling unit", "accessory"]  # the 2021 codes have no ADU term
+
+[[entry]]
+everyday = ["home business", "home office"]
+code = ["live/work unit", "dwelling unit"]
+
+[[entry]]
+everyday = ["tiny house", "tiny home"]
+code = ["tiny house"]
+
+[[entry]]
+everyday = ["two-family", "duplex"]
+code = ["two-family dwelling"]
+
+[[entry]]
+everyday = ["townhouse", "row house"]
+code = ["townhouse"]
+
+[[entry]]
+everyday = ["ceiling height", "how high a ceiling"]
+code = ["ceiling height"]
+
+[[entry]]
+everyday = ["room size", "minimum room size", "bedroom size"]
+code = ["habitable room", "minimum area"]
+
+[[entry]]
+everyday = ["shed", "detached garage", "outbuilding"]
+code = ["accessory structure"]
+
+[[entry]]
+everyday = ["swimming pool", "pool fence", "hot tub"]
+code = ["swimming pool", "barrier"]
+
+[[entry]]
+everyday = ["solar panels", "solar array"]
+code = ["photovoltaic", "solar"]
+
+[[entry]]
+everyday = ["permit needed", "need a permit", "permit required"]
+code = ["permit", "work exempt from permit"]
+
+[[entry]]
+everyday = ["which rules cover", "what rules apply", "which code covers"]
+code = ["scope", "shall govern", "application"]

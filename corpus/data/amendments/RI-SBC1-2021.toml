@@ -1,0 +1,15 @@
+# Rhode Island amendments to the 2021 IBC: 510-RICR-00-00-1, Rhode Island Building Code (SBC-1),
+# effective 2025-12-01 (sources/documents/ri.toml: RI-SBC-2021; corpus/amend/readers/ri_sbc.py).
+# Built locally from your downloaded copy and never committed (docs/licensing.md).
+
+[set]
+adoption  = "RI-SBC1-2021"
+generator = "ri-sbc"
+source    = "RI-SBC-2021"
+file      = "sbc-1.pdf"
+code      = "IBC"
+label     = "SBC-1"
+
+[[override]]
+match = "Add the following General Statement"
+skip  = "a general statement placed before the Chapter 35 referenced standards; it is not a section"

@@ -1,0 +1,69 @@
+# Zoning district maps, loaded on demand per town with `just zoning-load`.
+# Each layer is a public ArcGIS feature service published by the town. The
+# ordinance text itself is a corpus document (see sources/documents/nh.toml).
+
+[[layer]]
+town = "NH-BEDFORD"
+url = "https://services7.arcgis.com/14BiTE6uy1ugBpOk/arcgis/rest/services/Zoning2023/FeatureServer/0"
+code_field = "TAG_ID"
+label_field = "Label"
+skip = ["MERRIMACK"]  # the Merrimack River polygon, not a district
+licence = "Town of Bedford NH public GIS (Parcel Viewer, https://www.bedfordnh.gov/1060/GISMaps)"
+notes = "Service description: 'Updated 2023' (last edit 2024-01-31). The town's 2026 colour zoning map (https://www.bedfordnh.gov/DocumentCenter/View/795/2026-Color-Zoning-Map-) may show later rezonings; check it for a specific lot."
+
+[[layer]]
+town = "NH-BEDFORD"
+url = "https://services7.arcgis.com/14BiTE6uy1ugBpOk/arcgis/rest/services/HistoricDistrict2026/FeatureServer/0"
+overlay = true
+district = "HD"
+label = "Historic District (overlay)"
+licence = "Town of Bedford NH public GIS (Parcel Viewer, https://www.bedfordnh.gov/1060/GISMaps)"
+notes = "Boundary updated 2025-2026 per the layer's source drawing."
+
+[[layer]]
+town = "MA-BOSTON"
+url = "https://gis.bostonplans.org/hosting/rest/services/Zoning_Subdistricts_Data/FeatureServer/0"
+code_field = "Unique_Code"
+label_format = "{Zoning_District}: {Zoning_Subdistrict} [article: {Article}]"
+licence = "City of Boston Planning Department public GIS (Zoning Viewer, https://www.bostonplans.org/planning-zoning/zoning-code)"
+notes = "Boston Planning's zoning subdistricts, the layer behind the Zoning Viewer; each carries its Zoning Code article ('Underlying Zoning' where no neighborhood article applies). Shares of the town include Boston Harbor (B-1), which is zoned water. Recent rezonings published as separate layers (Neighborhood Housing Zoning, the Allston-Brighton community plan) are not loaded; check the Zoning Viewer for a specific lot."
+
+[[layer]]
+town = "MA-BOSTON"
+url = "https://gis.bostonplans.org/hosting/rest/services/Zoning_Viewer_Overlays/FeatureServer/1"
+overlay = true
+district = "CFROD"
+label = "Coastal Flood Resilience Overlay District"
+licence = "City of Boston Planning Department public GIS (Zoning Viewer)"
+
+[[layer]]
+town = "MA-BOSTON"
+url = "https://gis.bostonplans.org/hosting/rest/services/Zoning_Viewer_Overlays/FeatureServer/2"
+overlay = true
+district = "GCOD"
+label = "Groundwater Conservation Overlay District"
+licence = "City of Boston Planning Department public GIS (Zoning Viewer)"
+
+[[layer]]
+town = "MA-BOSTON"
+url = "https://gis.bostonplans.org/hosting/rest/services/Zoning_Viewer_Overlays/FeatureServer/4"
+overlay = true
+district = "NDOD"
+label = "Neighborhood Design Overlay District"
+licence = "City of Boston Planning Department public GIS (Zoning Viewer)"
+
+[[layer]]
+town = "MA-BOSTON"
+url = "https://gis.bostonplans.org/hosting/rest/services/Zoning_Viewer_Overlays/FeatureServer/9"
+overlay = true
+district = "IMPOD"
+label = "Institutional Master Plan Overlay District"
+licence = "City of Boston Planning Department public GIS (Zoning Viewer)"
+
+[[layer]]
+town = "VT-MONTPELIER"
+url = "https://services6.arcgis.com/ALaxfASMULIJ1PP6/arcgis/rest/services/ZoningDistricts_2024_100225/FeatureServer/0"
+code_field = "District16"
+label_field = "District16"
+licence = "City of Montpelier VT public GIS (ArcGIS Online, 'Montpelier, Vermont Zoning Map')"
+notes = "The city's zoning districts layer (last edited 2025-10-02). Districts are read from its District16 field, whose names are the base districts of the Unified Development Regulations as amended through 2025-07-09 (Sections 2101-2114). The layer's LABEL field holds a different grouping (UC, HDR, MDR, LDR) that those regulations do not use, so it is not read. Check the city's zoning map for a specific lot."

@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="704" height="332" viewBox="0 0 704 332" role="img" aria-label="What lasts: tests on every state, earlier snapshots still valid">
+<rect width="704" height="332" rx="8" fill="#202124"/>
+<rect width="704" height="30" rx="8" fill="#3c4043"/>
+<rect y="22" width="704" height="8" fill="#3c4043"/>
+<circle cx="18" cy="15" r="5" fill="#f28b82"/><circle cx="36" cy="15" r="5" fill="#fdd663"/><circle cx="54" cy="15" r="5" fill="#81c995"/>
+<text x="352.0" y="20" fill="#bdc1c6" text-anchor="middle" font-family="sans-serif" font-size="13">What lasts: tests on every state, earlier snapshots still valid</text>
+<g font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="14" fill="#e8eaed">
+<text x="16" y="58" fill="#81c995" xml:space="preserve">$ just amendments-expect</text>
+<text x="16" y="76" fill="#81c995" xml:space="preserve">$ just controls snapshot MA-BOSTON/residential/2025-03-01/044a82ec7b13 | tail -1</text>
+<text x="16" y="94" fill="#81c995" xml:space="preserve">$ just controls snapshot MA-BOSTON/residential/2025-03-01 | tail -1</text>
+<text x="16" y="112" xml:space="preserve">CT-SBC2022-IBC: <tspan fill="#81c995" font-weight="bold">ok</tspan></text>
+<text x="16" y="130" xml:space="preserve">CT-SBC2022-IRC: <tspan fill="#81c995" font-weight="bold">ok</tspan></text>
+<text x="16" y="148" xml:space="preserve">MA-780CMR10-IBC: <tspan fill="#81c995" font-weight="bold">ok</tspan></text>
+<text x="16" y="166" xml:space="preserve">MA-780CMR10-IRC: <tspan fill="#81c995" font-weight="bold">ok</tspan></text>
+<text x="16" y="184" xml:space="preserve">ME-MUBEC2021-IBC: <tspan fill="#81c995" font-weight="bold">ok</tspan></text>
+<text x="16" y="202" xml:space="preserve">ME-MUBEC2021-IRC: <tspan fill="#81c995" font-weight="bold">ok</tspan></text>
+<text x="16" y="220" xml:space="preserve">NH-SBC2021-IBC: <tspan fill="#81c995" font-weight="bold">ok</tspan></text>
+<text x="16" y="238" xml:space="preserve">NH-SBC2021-IRC: <tspan fill="#81c995" font-weight="bold">ok</tspan></text>
+<text x="16" y="256" xml:space="preserve">RI-SBC1-2021: <tspan fill="#81c995" font-weight="bold">ok</tspan></text>
+<text x="16" y="274" xml:space="preserve">RI-SBC2-2021: <tspan fill="#81c995" font-weight="bold">ok</tspan></text>
+<text x="16" y="292" xml:space="preserve">565 accepted controls apply to snapshot 55</text>
+<text x="16" y="310" xml:space="preserve">573 accepted controls apply to snapshot 60</text>
+</g>
+</svg>

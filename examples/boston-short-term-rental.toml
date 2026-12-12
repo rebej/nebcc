@@ -1,0 +1,26 @@
+# A made-up project: an owner-occupied two-family house in Boston, MA, whose owner
+# started renting two guest rooms short-term in 2023. Check it with:
+#   just check-project examples/boston-short-term-rental.toml
+# The rules (checks/rules/IRC-2021.toml, "Massachusetts") link to controls drawn from
+# 780 CMR 51.00, so they apply in Massachusetts towns only.
+name = "Owner-occupied short-term rental, Boston MA (example)"
+address = "Dorchester Ave, Boston, MA 02125"
+permit_date = "2025-03-01"
+project_type = "residential"
+
+elements = ["smoke alarm", "carbon monoxide alarm", "sprinkler"]
+
+[facts.str]
+present = true
+owner_occupied = true
+newly_constructed = false
+began_on_or_after_2017_10_17 = true   # rentals started in 2023
+sprinkler_nfpa_13d = false             # no sprinkler system: fails the Massachusetts rule
+floors_with_guest_rooms_without_placard = 0
+
+[facts.alarms]
+common_basement = true
+# basement_separate_interconnected_system is not given yet: NEEDS DATA
+co_alarms_present = true
+co_listed_ul2034 = true
+co_listed_ul2075 = true

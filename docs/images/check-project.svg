@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="947" height="1268" viewBox="0 0 947 1268" role="img" aria-label="Automated control tests on a project">
+<rect width="947" height="1268" rx="8" fill="#202124"/>
+<rect width="947" height="30" rx="8" fill="#3c4043"/>
+<rect y="22" width="947" height="8" fill="#3c4043"/>
+<circle cx="18" cy="15" r="5" fill="#f28b82"/><circle cx="36" cy="15" r="5" fill="#fdd663"/><circle cx="54" cy="15" r="5" fill="#81c995"/>
+<text x="473.5" y="20" fill="#bdc1c6" text-anchor="middle" font-family="sans-serif" font-size="13">Automated control tests on a project</text>
+<g font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="14" fill="#e8eaed">
+<text x="16" y="58" fill="#81c995" xml:space="preserve">$ just check-project examples/bedford-pv-basement.toml</text>
+<text x="16" y="76" xml:space="preserve">Solar array and basement bedroom, Bedford NH (example)</text>
+<text x="16" y="94" xml:space="preserve">  15 Jenkins Rd, Bedford, NH; permit 2025-03-01; residential</text>
+<text x="16" y="112" xml:space="preserve">  New Hampshire &gt; Bedford: IRC-2021 with NH-SBC2021-IRC, NH-BEDFORD-CH92-IRC2021</text>
+<text x="16" y="130" xml:space="preserve">  snapshot 7 NH-BEDFORD/residential/2025-03-01/871fdde50019 (4,035 sections: 36 state, 3 town)</text>
+<text x="16" y="148" xml:space="preserve"></text>
+<text x="16" y="166" xml:space="preserve"><tspan fill="#f28b82" font-weight="bold">FAIL</tspan>        R324.6.2 @dfaf4c92 state  #282</text>
+<text x="16" y="184" xml:space="preserve">            PV arrays occupying not more than 50 percent of roof area need an 18-inch clear setback</text>
+<text x="16" y="202" xml:space="preserve">            on both sides of a horizontal ridge.</text>
+<text x="16" y="220" xml:space="preserve">            pv.ridge_setback_in = 12; needs pv.ridge_setback_in &gt;= 18</text>
+<text x="16" y="238" xml:space="preserve">            [code text: not shown, code text stays local]</text>
+<text x="16" y="256" xml:space="preserve"><tspan fill="#f28b82" font-weight="bold">FAIL</tspan>        R310.1 @0a271c5f state  #273</text>
+<text x="16" y="274" xml:space="preserve">            Where basements contain sleeping rooms, each sleeping room must have an emergency escape</text>
+<text x="16" y="292" xml:space="preserve">            and rescue opening.</text>
+<text x="16" y="310" xml:space="preserve">            basement.sleeping_rooms_with_escape_opening = 0; basement.sleeping_rooms = 1; needs</text>
+<text x="16" y="328" xml:space="preserve">              basement.sleeping_rooms_with_escape_opening &gt;= basement.sleeping_rooms</text>
+<text x="16" y="346" xml:space="preserve">            [code text: not shown, code text stays local]</text>
+<text x="16" y="364" xml:space="preserve"><tspan fill="#fdd663" font-weight="bold">NEEDS DATA</tspan>  R303.7 @d37263b5 town  #268</text>
+<text x="16" y="382" xml:space="preserve">            Stairway lighting must provide at least 1 footcandle at the center of treads and</text>
+<text x="16" y="400" xml:space="preserve">            landings.</text>
+<text x="16" y="418" xml:space="preserve">            check needs stair.light_footcandles</text>
+<text x="16" y="436" xml:space="preserve"><tspan fill="#8ab4f8" font-weight="bold">WAIVED</tspan>      R324.6.1 @a248d0a7 state  #277</text>
+<text x="16" y="454" xml:space="preserve">            At least two pathways on separate roof planes, each at least 36 inches wide, from lowest</text>
+<text x="16" y="472" xml:space="preserve">            roof edge to ridge must be provided on all buildings.</text>
+<text x="16" y="490" xml:space="preserve">            waived by the exception in R324.6.1: pv.common_horizontal_ridge = true; pv.roof_coverage_pct = 42</text>
+<text x="16" y="508" xml:space="preserve"><tspan fill="#8ab4f8" font-weight="bold">WAIVED</tspan>      R324.6.1 @a248d0a7 state  #278</text>
+<text x="16" y="526" xml:space="preserve">            At least one pathway must be on the street or driveway side of the roof.</text>
+<text x="16" y="544" xml:space="preserve">            waived by the exception in R324.6.1: pv.common_horizontal_ridge = true; pv.roof_coverage_pct = 42</text>
+<text x="16" y="562" xml:space="preserve"><tspan fill="#8ab4f8" font-weight="bold">WAIVED</tspan>      R324.6.1 @a248d0a7 state  #279</text>
+<text x="16" y="580" xml:space="preserve">            Each roof plane with a PV array needs a pathway at least 36 inches wide from lowest roof</text>
+<text x="16" y="598" xml:space="preserve">            edge to ridge.</text>
+<text x="16" y="616" xml:space="preserve">            waived by the exception in R324.6.1: pv.common_horizontal_ridge = true; pv.roof_coverage_pct = 42</text>
+<text x="16" y="634" xml:space="preserve"><tspan fill="#8ab4f8" font-weight="bold">WAIVED</tspan>      R303.7 @d37263b5 town  #269</text>
+<text x="16" y="652" xml:space="preserve">            Where lighting outlets are installed in interior stairways with six or more risers, a</text>
+<text x="16" y="670" xml:space="preserve">            wall switch is required at each floor level.</text>
+<text x="16" y="688" xml:space="preserve">            waived by the exception in R303.7: stair.automatic_lighting_control = true</text>
+<text x="16" y="706" xml:space="preserve"><tspan fill="#81c995" font-weight="bold">PASS</tspan>        R303.7 @d37263b5 town  #270</text>
+<text x="16" y="724" xml:space="preserve">            Stairway lighting control must be accessible at top and bottom without traversing any</text>
+<text x="16" y="742" xml:space="preserve">            step.</text>
+<text x="16" y="760" xml:space="preserve">            stair.control_at_top_and_bottom = true</text>
+<text x="16" y="778" xml:space="preserve"><tspan fill="#81c995" font-weight="bold">PASS</tspan>        P3103.1.1 @3469f6c3 state  #260</text>
+<text x="16" y="796" xml:space="preserve">            Open vent pipes through a roof must terminate at least 18 inches above the roof or 6</text>
+<text x="16" y="814" xml:space="preserve">            inches above anticipated snow accumulation, whichever is greater.</text>
+<text x="16" y="832" xml:space="preserve">            plumbing.vent_height_above_roof_in = 30; roof.expected_snow_depth_in = 20</text>
+<text x="16" y="850" xml:space="preserve"><tspan fill="#81c995" font-weight="bold">PASS</tspan>        P2603.5.1 @495b320e state  #254</text>
+<text x="16" y="868" xml:space="preserve">            Building sewers connecting to public sewers must be at least 48 inches below grade or</text>
+<text x="16" y="886" xml:space="preserve">            insulated to give equal protection.</text>
+<text x="16" y="904" xml:space="preserve">            plumbing.sewer_insulated_equivalent = true; plumbing.sewer_depth_in = 42</text>
+<text x="16" y="922" xml:space="preserve"><tspan fill="#81c995" font-weight="bold">PASS</tspan>        Table R301.2 @fa9f900e town  #287</text>
+<text x="16" y="940" xml:space="preserve">            Frost line depth is 48 inches.</text>
+<text x="16" y="958" xml:space="preserve">            foundation.footing_depth_in = 48</text>
+<text x="16" y="976" xml:space="preserve"><tspan fill="#9aa0a6" font-weight="bold">N/A</tspan>         R324.6.2 @dfaf4c92 state  #283</text>
+<text x="16" y="994" xml:space="preserve">            PV arrays occupying more than 50 percent of roof area need a 36-inch clear setback on</text>
+<text x="16" y="1012" xml:space="preserve">            both sides of a horizontal ridge.</text>
+<text x="16" y="1030" xml:space="preserve">            pv.present = true; pv.roof_coverage_pct = 42</text>
+<text x="16" y="1048" xml:space="preserve"><tspan fill="#9aa0a6" font-weight="bold">N/A</tspan>         R310.1 @0a271c5f state  #274</text>
+<text x="16" y="1066" xml:space="preserve">            Emergency escape and rescue openings must open directly into a public way, or to a yard</text>
+<text x="16" y="1084" xml:space="preserve">            or court at least 36 inches wide that opens to a public way.</text>
+<text x="16" y="1102" xml:space="preserve">            basement.escape_openings = 0</text>
+<text x="16" y="1120" xml:space="preserve"><tspan fill="#9aa0a6" font-weight="bold">N/A</tspan>         Table R301.2 @fa9f900e town  #285</text>
+<text x="16" y="1138" xml:space="preserve">            Design ground snow load is 70 psf.</text>
+<text x="16" y="1156" xml:space="preserve">            roof.new_or_altered_structure = false</text>
+<text x="16" y="1174" xml:space="preserve"></text>
+<text x="16" y="1192" xml:space="preserve">2 fail  1 needs data  4 waived  4 pass  3 n/a  16 manual</text>
+<text x="16" y="1210" xml:space="preserve">16 applicable controls have no automated check: --manual lists them</text>
+<text x="16" y="1228" xml:space="preserve">This is research help, not a code determination. The local building official has the final say on</text>
+<text x="16" y="1246" xml:space="preserve">which code applies and how it is read; confirm with the town before relying on it.</text>
+</g>
+</svg>

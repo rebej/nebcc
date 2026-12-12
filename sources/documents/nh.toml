@@ -1,0 +1,86 @@
+# New Hampshire. Schema: see icc.toml.
+
+# The state's courtesy summary reprints amended ICC sections, so it is handled
+# like an ICC download: kept in downloads/, never committed.
+[[source]]
+id        = "NH-AMEND-2021"
+code      = "NH-AMEND"
+kind      = "amendments"
+title     = "New Hampshire Building Code Amendments (2021 codes), courtesy summary effective July 1, 2025"
+edition   = "2025-07-01"
+publisher = "NH Building Code Review Board / State Fire Marshal's Office"
+page      = "https://mm.nh.gov/files/uploads/fmo/remote-docs/summary-of-2021-building-code-amendments-effective-1jul2025.pdf"
+get       = "manual"
+dir       = "nh/state/amend-2021"
+licence   = "State publication; reprints ICC text, so kept local like the ICC downloads."
+status    = "loaded: amendment sets NH-SBC2021-IBC and NH-SBC2021-IRC"
+
+[[source.file]]
+name     = "summary.pdf"
+url      = "https://mm.nh.gov/files/uploads/fmo/remote-docs/summary-of-2021-building-code-amendments-effective-1jul2025.pdf"
+original = "summary-of-2021-building-code-amendments-effective-1jul2025.pdf"
+
+# Town zoning (on demand). eCode360 serves the attachments directly but not
+# the ordinance text: download the town code as PDF from eCode360's print or
+# download page (the whole town code is fine; only `chapter` is parsed).
+[[source]]
+id          = "NH-BEDFORD-ZONING"
+code        = "BEDFORD-ZONING"
+kind        = "ordinance"
+chapter     = "275"
+definitions = "275-6"
+tables      = ["table-1.pdf", "table-2.pdf", "table-3.pdf", "table-4.pdf", "table-5.pdf", "table-6.pdf"]
+title       = "Zoning Ordinance of the Town of Bedford, New Hampshire (Town Code ch. 275)"
+edition     = "current"
+publisher   = "Town of Bedford, NH (codified by General Code, eCode360)"
+page        = "https://ecode360.com/14330173"
+get         = "manual"
+dir         = "nh/bedford/zoning-ch275"
+licence     = "Municipal ordinance; eCode360 compilation. Kept local, not committed."
+status      = "loaded: ordinance text and Tables 1-6 (one section each, \"Table N\")"
+
+[[source.file]]
+name = "ordinance.pdf"
+role = "ordinance text: from https://ecode360.com/BE2952, print or download as PDF"
+
+[[source.file]]
+name     = "table-1.pdf"
+get      = "direct"
+url      = "https://ecode360.com/attachment/339675/BE2952-275a%20Table%201%20Dimensional%20Regs.pdf"
+original = "BE2952-275a Table 1 Dimensional Regs.pdf"
+role     = "Table of Dimensional Regulations"
+
+[[source.file]]
+name     = "table-2.pdf"
+get      = "direct"
+url      = "https://ecode360.com/attachment/339675/BE2952-275b%20Table%202%20Table%20of%20Uses.pdf"
+original = "BE2952-275b Table 2 Table of Uses.pdf"
+role     = "Table of Uses"
+
+[[source.file]]
+name     = "table-3.pdf"
+get      = "direct"
+url      = "https://ecode360.com/attachment/339675/BE2952-275c%20Table%203%20Perform%20Dimensional%20Stds.pdf"
+original = "BE2952-275c Table 3 Perform Dimensional Stds.pdf"
+role     = "Table of Performance Dimensional Standards"
+
+[[source.file]]
+name     = "table-4.pdf"
+get      = "direct"
+url      = "https://ecode360.com/attachment/339675/BE2952-275d%20Table%204%20Side%20and%20Rear%20Area%20Options.pdf"
+original = "BE2952-275d Table 4 Side and Rear Area Options.pdf"
+role     = "Table of Side and Rear Landscape Area Options"
+
+[[source.file]]
+name     = "table-5.pdf"
+get      = "direct"
+url      = "https://ecode360.com/attachment/339675/BE2952-275e%20Table%205%20Exterior%20Pave%20Options.pdf"
+original = "BE2952-275e Table 5 Exterior Pave Options.pdf"
+role     = "Table of Exterior Pavement Landscape Options"
+
+[[source.file]]
+name     = "table-6.pdf"
+get      = "direct"
+url      = "https://ecode360.com/attachment/339675/BE2952-275f%20Table%206%20Perform%20Zone%20Sign%20Stds.pdf"
+original = "BE2952-275f Table 6 Perform Zone Sign Stds.pdf"
+role     = "Table of Performance Zone Sign Standards"

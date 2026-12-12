@@ -1,0 +1,18 @@
+# New Hampshire amendments to the 2021 IRC, generated from the Building Code
+# Review Board's courtesy summary (sources/documents/nh.toml: NH-AMEND-2021).
+# The summary reprints ICC text, so the operations are built locally from your
+# downloaded copy and never committed (docs/licensing.md).
+
+[set]
+adoption  = "NH-SBC2021-IRC"
+generator = "nh-summary"
+source    = "NH-AMEND-2021"
+code      = "IRC"
+caveats = [
+  "NH state amendments come from the Board's courtesy summary (effective 2025-07-01), not the ratified exhibits; the legal text is HB 1059 (2024) and HB 134 (2025).",
+  "The summary lists RE-21-35-25 as new for 2025-07-01 but does not mark its text; it is not applied.",
+]
+
+[[override]]
+id   = "RE-21-24-23"
+skip = "Chapter 44 (referenced standards) is not parsed into sections; NH updates ASHRAE 34 to 2022 and adds CEN EN 303-5"

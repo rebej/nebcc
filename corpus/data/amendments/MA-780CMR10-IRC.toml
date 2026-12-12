@@ -1,0 +1,16 @@
+# Massachusetts amendments to the 2021 IRC: 780 CMR 51.00, Massachusetts
+# Residential Code (10th edition), generated from the Secretary of the
+# Commonwealth's PDF (sources/documents/ma.toml: MA-780CMR51; corpus/amend/readers/ma_780cmr.py).
+# The regulation reprints amended ICC text, so the operations are built locally
+# from your downloaded copy and never committed (docs/licensing.md).
+
+[set]
+adoption  = "MA-780CMR10-IRC"
+generator = "ma-780cmr"
+source    = "MA-780CMR51"
+code      = "IRC"
+label     = "780 CMR 51.00"
+caveats = [
+  "Massachusetts amendments are generated from the 780 CMR 51.00 PDF published by the Secretary of the Commonwealth; instructions that change part of a section (a numbered item or exception) are listed below as not applied.",
+  "Fuel gas, plumbing and electrical (IRC chapters 24-43): 780 CMR 51.00 refers to 248 CMR and 527 CMR 12.00 and keeps the IRC provisions where they do not conflict; those codes are not in the corpus.",
+]
